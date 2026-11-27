@@ -311,6 +311,10 @@ scripts/count.test.mjs`.
 - `app/llms.txt/route.ts` and `app/.well-known/security.txt/route.ts` are generated from the
   same data as the pages at build time. security.txt expires a year after the build, so deploy
   at least once a year.
+- `app/pad.xml/route.ts` is Telex as a PAD file (`/pad.xml`, the PAD 4.0 XML_DIZ_INFO layout), for
+  download catalogs that read one (Slunečnice, Stahuj, FileHorse): give them its URL. It follows
+  the newest release like the download page, so a release needs no edit; the descriptions are in
+  the file, and the build fails if one is longer than its PAD field.
 - Text colors are checked against WCAG AA (4.5:1). `--faint` is the lightest text allowed;
   don't make it lighter.
 - The accessibility page shows the app's themes as measured by `../scripts/check-contrast.mjs`

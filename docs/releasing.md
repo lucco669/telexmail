@@ -273,22 +273,24 @@ the package identifier stays with the listing.
 Once:
 
 1. `winget install Microsoft.WingetCreate`
-2. `wingetcreate new https://github.com/lucco669/telexmail/releases/download/v<version>/Telex_<version>_x64-setup.exe`
-   It downloads the installer and asks for the rest:
+2. `node scripts/winget-manifest.mjs <version>` writes the manifests from the published release
+   (its SHA256SUMS and date) into `packaging/winget/manifests/s/Szramuk/Telex/<version>/`:
    - **PackageIdentifier:** `Szramuk.Telex` (Publisher.Name; it can't be changed later).
-   - **Publisher:** Łukasz Szramuk. **PackageName:** Telex. **Moniker:** telex.
+   - **Publisher:** Łukasz Szramuk. **PackageName:** Telex. **Moniker:** telexmail ("telex" is
+     also the name of a Vietnamese typing method, which several winget packages are tagged with).
    - **License:** Freeware. **LicenseUrl:** the site's `/license` page.
-   - **ShortDescription:** Fast, keyboard-driven email client.
    - **InstallerType:** nullsoft (Tauri's NSIS installer; silent install is `/S`).
-     **Scope:** user (Tauri installs per user by default).
-   - **PackageUrl:** the site; **ReleaseNotesUrl:** the release on GitHub.
-3. Check the manifest before sending it. In an administrator PowerShell, once:
-   `winget settings --enable LocalManifestFiles`. Then
-   `winget validate --manifest <the folder wingetcreate wrote>` and
-   `winget install --manifest <that folder>` (installs Telex from it; uninstall afterwards).
-4. Let wingetcreate submit (it signs in to GitHub in the browser and opens a PR on
-   `microsoft/winget-pkgs` from a fork in your account). A bot checks the PR, a moderator
-   merges it, usually within days. After that, `winget install Szramuk.Telex` works.
+     **Scope:** user (Tauri installs per user). **ProductCode:** Telex, and the uninstall entry's
+     publisher "telexmail" (Tauri's default from the identifier; `bundle.publisher` would change it,
+     and then the script's `AppsAndFeaturesEntries` too).
+   - English and Polish descriptions; **ReleaseNotesUrl:** the release on GitHub.
+3. Check the manifest before sending it: `winget validate --manifest <that folder>`. To try the
+   install as well, in an administrator PowerShell, once: `winget settings --enable
+   LocalManifestFiles`; then `winget install --manifest <that folder>` (uninstall afterwards).
+4. `wingetcreate submit <that folder>`: it signs in to GitHub in the browser and opens a PR on
+   `microsoft/winget-pkgs` from a fork in your account (the first PR asks you to accept
+   Microsoft's contributor agreement in a comment). A bot checks the PR, a moderator merges it,
+   usually within days. After that, `winget install Szramuk.Telex` works.
 
 Each release, after publishing:
 

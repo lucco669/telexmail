@@ -270,6 +270,8 @@ site/                The landing page (Next.js 16, deployed on Vercel with Root 
 brand/               The logo: telex-mark.svg (48 px and up) and telex-mark-small.svg (32 px and
                      below). `npm run icons` in site/ makes every app and site icon from them.
 scripts/             set-version.mjs: sets the version in every file that has it, or checks them.
+                     winget-manifest.mjs: a published release's winget manifests, written into
+                     packaging/winget/manifests/ as winget-pkgs lays them out (docs/releasing.md).
                      check-signing-key.mjs: the release key pair belongs together (release.yml).
                      check-contrast.mjs: every theme meets its WCAG level, with every accent (CI; --json for the site).
                      check-i18n.mjs: every text in app.js and index.html has its Polish (CI).

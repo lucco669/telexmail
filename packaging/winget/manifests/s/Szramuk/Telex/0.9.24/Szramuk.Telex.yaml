@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.version.1.10.0.schema.json
+# Made by scripts/winget-manifest.mjs in lucco669/telexmail.
+
+PackageIdentifier: Szramuk.Telex
+PackageVersion: 0.9.24
+DefaultLocale: en-US
+ManifestType: version
+ManifestVersion: 1.10.0
