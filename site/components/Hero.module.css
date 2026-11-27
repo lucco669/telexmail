@@ -75,6 +75,8 @@
   font-size: clamp(17px, 1.6vw, 19px);
   line-height: 1.55;
 }
+.lead a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 3px; }
+.lead a:hover { color: var(--accent); text-decoration-color: currentColor; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 @media (min-width: 1024px) {
   .lead { margin-top: 0; font-size: 18px; }

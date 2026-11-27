@@ -20,9 +20,9 @@ export const pages = {
   home: {
     path: '/',
     label: 'Home',
-    title: 'Telex – fast email for Windows and Linux',
+    title: 'Telex – fast email client for Windows and Linux',
     description:
-      'Fast email for Windows and Linux: your mailbox checked first, preview reply buttons, fresh unread markers and local spam/scam filtering. No Electron.',
+      'A fast, keyboard-driven email client for Windows and Linux: IMAP and POP3, offline search, rules you can preview and a local spam filter. Free, no Electron.',
     ogTitle: 'Email at the speed of your keyboard.',
     ogScreen: 'inbox',
   },
@@ -47,7 +47,7 @@ export const pages = {
   keyboard: {
     path: '/keyboard',
     label: 'Keyboard',
-    title: 'Keyboard shortcuts',
+    title: 'Keyboard shortcuts for fast email',
     description:
       'Every Telex shortcut: read, reply, select, move, search, expand threads and inspect links from the keyboard. Print a cheat sheet or try the demo.',
     ogTitle: 'One key per action.',
@@ -82,9 +82,9 @@ export const pages = {
   download: {
     path: '/download',
     label: 'Download',
-    title: 'Download for Windows and Linux',
+    title: 'Download the email client for Windows and Linux',
     description:
-      'Download Telex 0.9.24 for Windows or Linux: read other mail while you write, security updates, spam/scam filtering and encrypted mail. Upgrade guidance included.',
+      'Download Telex 0.9.24 for Windows or Linux: set a message aside while you read, security updates, spam and scam filtering, encrypted mail and upgrade notes.',
     ogTitle: 'Get Telex for Windows and Linux.',
     ogScreen: 'account',
   },
@@ -111,7 +111,7 @@ export const pages = {
     label: 'FAQ',
     title: 'Questions and answers',
     description:
-      'Telex answers: providers, preview actions, today’s unread mail, spam/scam checks, encryption compatibility, privacy and upgrading to 0.9.23.',
+      'Telex answers: which providers work, Gmail and Outlook.com, moving from Thunderbird or Outlook, spam and scam checks, privacy, backups and updates.',
     ogTitle: 'Questions and answers.',
     ogScreen: 'images',
   },
@@ -152,6 +152,42 @@ export const pages = {
     ogTitle: 'What stays on your PC. What goes online.',
     ogScreen: 'images',
   },
+  windows: {
+    path: '/windows-email-client',
+    label: 'Email client for Windows',
+    title: 'Free email client for Windows 10 and 11',
+    description:
+      'Telex is a free, fast email client for Windows 10 and 11: IMAP and POP3, offline search, rules, a local spam filter, tray icon and a small installer.',
+    ogTitle: 'A fast email client for Windows.',
+    ogScreen: 'preview-actions',
+  },
+  linux: {
+    path: '/linux-email-client',
+    label: 'Email client for Linux',
+    title: 'Email client for Linux: AppImage and .deb',
+    description:
+      'A fast, keyboard-driven email client for Linux: an AppImage that updates itself or a .deb for Ubuntu and Debian, with IMAP, POP3, offline search and rules.',
+    ogTitle: 'A fast email client for Linux.',
+    ogScreen: 'appearance',
+  },
+  outlook: {
+    path: '/outlook-alternative',
+    label: 'Coming from Outlook',
+    title: 'Outlook alternative: bring your .pst mail along',
+    description:
+      'Moving from Outlook to Telex: IMAP accounts, .pst mail and contacts come over in one step. What works today, and what waits for Microsoft sign-in.',
+    ogTitle: 'Coming from Outlook.',
+    ogScreen: 'local',
+  },
+  thunderbird: {
+    path: '/thunderbird-alternative',
+    label: 'Coming from Thunderbird',
+    title: 'Thunderbird alternative: move in, keep your filters',
+    description:
+      'Switch from Thunderbird to Telex: accounts, identities, Local Folders, filters, tags and address books come over in one step. Measured memory and speed.',
+    ogTitle: 'Coming from Thunderbird.',
+    ogScreen: 'rule-preview',
+  },
   license: {
     path: '/license',
     label: 'License',
@@ -170,5 +206,14 @@ export type FooterLink = { path: string; label: string };
 export const footerGroups: { title: string; items: FooterLink[] }[] = [
   { title: 'Product', items: [pages.features, pages.demo, pages.performance, pages.keyboard, pages.accessibility, pages.screenshots, pages.download] },
   { title: 'Project', items: [pages.changelog, pages.roadmap, pages.faq, pages.security, pages.about, pages.history] },
+  {
+    title: 'Switch to Telex',
+    items: [
+      { path: pages.windows.path, label: 'For Windows' },
+      { path: pages.linux.path, label: 'For Linux' },
+      { path: pages.outlook.path, label: 'From Outlook' },
+      { path: pages.thunderbird.path, label: 'From Thunderbird' },
+    ],
+  },
   { title: 'Legal', items: [pages.privacy, pages.license, { path: '/privacy#cookies', label: 'Cookies' }] },
 ];

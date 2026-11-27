@@ -10,9 +10,9 @@ function siteUrl(): string {
 export const site = {
   name: 'Telex',
   // Search results show about 60 characters of the title and 155 of the description.
-  title: 'Telex – fast email for Windows and Linux',
+  title: 'Telex – fast email client for Windows and Linux',
   description:
-    'Fast email for Windows and Linux: your mailbox checked first, preview reply buttons, fresh unread markers and local spam/scam checks. No Electron or tracking.',
+    'Fast email client for Windows and Linux: mailbox-first checks, preview reply buttons, local spam and scam checks. No Electron, no tracking.',
   keywords: [
     'email client for Windows',
     'email client for Linux',

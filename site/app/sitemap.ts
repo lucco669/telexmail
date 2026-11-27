@@ -4,7 +4,15 @@ import { pages } from '@/lib/pages';
 import { site } from '@/lib/site';
 
 const shots = [hero, ...screens].map((s) => `${site.url}/screens/${s.id}-light.webp`);
-const priority: Record<string, number> = { '/': 1, '/download': 0.9, '/features': 0.8 };
+const priority: Record<string, number> = {
+  '/': 1,
+  '/download': 0.9,
+  '/features': 0.8,
+  [pages.windows.path]: 0.8,
+  [pages.linux.path]: 0.8,
+  [pages.outlook.path]: 0.7,
+  [pages.thunderbird.path]: 0.7,
+};
 
 // Every page. Pages that show screenshots list them, so image search can find them.
 // Omit lastModified until we track actual content changes; a deploy date isn't a page update.

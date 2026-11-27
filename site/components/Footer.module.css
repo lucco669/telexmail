@@ -12,9 +12,11 @@
 }
 .brand { display: grid; align-content: start; justify-items: start; gap: 16px; }
 .brand p { max-width: 42ch; color: var(--muted); font-size: 15px; }
-.groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-@media (max-width: 480px) {
-  .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Four groups: in a row where there is room for them (the full width below 860 px, beside the
+   brand from 1200 px), else two by two. */
+.groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
+@media (min-width: 640px) and (max-width: 859px), (min-width: 1200px) {
+  .groups { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 .groupTitle {
   margin-bottom: 14px;

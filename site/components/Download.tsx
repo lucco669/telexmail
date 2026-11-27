@@ -32,6 +32,12 @@ export function Download({ release, unknown = false }: { release: Release | null
             <Link className="more" href={pages.security.path}>
               Privacy & security evidence
             </Link>
+            <Link className="more" href={pages.thunderbird.path}>
+              Coming from Thunderbird
+            </Link>
+            <Link className="more" href={pages.outlook.path}>
+              Coming from Outlook
+            </Link>
           </p>
         </div>
 

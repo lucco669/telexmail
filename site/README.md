@@ -1,8 +1,9 @@
 # Telex website
 
 The website for Telex: Next.js 16 (App Router), plain CSS with the app's color tokens, no other
-dependencies. Sixteen prerendered pages (home, features, live demo, keyboard, performance, accessibility,
-screenshots, download, changelog, roadmap, FAQ, about, history, privacy, security, license), light and dark, with a download button
+dependencies. Twenty prerendered pages (home, features, live demo, keyboard, performance, accessibility,
+screenshots, download, changelog, roadmap, FAQ, about, history, privacy, security, license, and four guides:
+Telex for Windows, for Linux, coming from Outlook, coming from Thunderbird), light and dark, with a download button
 that finds the newest installer on its own, and a live demo that runs the app's own interface.
 
 ```
@@ -39,6 +40,12 @@ npm run themes     # measure the app's themes again into lib/themes.json (the ac
 - `lib/seo.ts`: per-page metadata and the structured data (breadcrumbs, app, website, FAQ).
 - `lib/theme.ts`: the light/dark choice. It is `data-theme` on `<html>`, saved in localStorage
   and set before the first paint by the script in `app/layout.tsx`; tokens are in `app/globals.css`.
+- The guides (`/windows-email-client`, `/linux-email-client`, `/outlook-alternative`,
+  `/thunderbird-alternative`): pages for what people search before they find Telex, built from
+  `components/Guide.tsx` (sections with a screenshot, what works and what doesn't, the other program's keys
+  beside Telex's, the page's own questions as FAQPage data, links to the other guides). Keep them true to
+  the app's importers (`../crates/telex-core/src/migrate/`) and to what isn't built yet; figures come from
+  `lib/performance.ts` and the live release, never typed in.
 - `app/<page>/page.tsx`: the subpages. Shared pieces are in `components/`, each with a CSS module.
 - `/history`: an illustrated history of telex, email and related messaging. `lib/history.ts` holds
   its references, milestones and glossary; `components/HistoryLab.tsx` provides timeline filters,

@@ -53,6 +53,12 @@ const nextConfig: NextConfig = {
   images: {
     // Screenshots are mostly text, so they get a higher quality than the default 75.
     qualities: [75, 90],
+    // Every width here is a candidate in each srcset, and every screenshot carries two srcsets
+    // (light and dark). Images on this site show at 320 px or more, so the tiny defaults
+    // (16–256) only made the HTML heavier: /features passed 300 KB, where audit crawlers stop.
+    // Screenshots are 2560 px wide, so nothing larger is listed.
+    imageSizes: [384],
+    deviceSizes: [640, 828, 1080, 1280, 1920, 2560],
     // Optimized screenshots change only with a deploy, and each deploy has its own image URLs.
     minimumCacheTTL: 60 * 60 * 24 * 31,
   },

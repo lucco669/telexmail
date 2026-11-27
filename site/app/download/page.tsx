@@ -28,7 +28,7 @@ export default async function DownloadPage() {
     <>
       <PageHeader
         page={pages.download}
-        title="Get Telex for Windows and Linux."
+        title="Download Telex for Windows and Linux."
         lead={
           latest ? (
             <>
@@ -94,9 +94,10 @@ export default async function DownloadPage() {
                 (Gmail, iCloud, Yahoo), it says so. Your own settings? Choose <b>Set up manually</b>.
               </p>
               <p>
-                Moving from Thunderbird or Outlook? Use the import offered during setup, or <b>Settings › Import and export</b>,
-                to bring accounts, identities, supported filters and local mail, including <code>.pst</code> files.
-                Passwords are entered again.
+                Moving from <Link href={pages.thunderbird.path}>Thunderbird</Link> or{' '}
+                <Link href={pages.outlook.path}>Outlook</Link>? Use the import offered during setup, or{' '}
+                <b>Settings › Import and export</b>, to bring accounts, identities, supported filters and local mail,
+                including <code>.pst</code> files. Passwords are entered again.
               </p>
             </li>
             <li>
@@ -198,7 +199,9 @@ export default async function DownloadPage() {
           </div>
           <p className={s.p}>
             Both need a 64-bit PC with Ubuntu 22.04 or newer (or a system of the same age), and a keyring for the
-            passwords: GNOME Keyring or KWallet.
+            passwords: GNOME Keyring or KWallet.{' '}
+            <Link href={pages.linux.path}>More about Telex on Linux</Link>: desktops, the tray, spelling and moving in
+            from Evolution, KMail or mutt.
           </p>
         </section>
       )}

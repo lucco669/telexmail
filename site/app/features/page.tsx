@@ -83,7 +83,9 @@ export default async function FeaturesPage() {
             What comes when is on the <Link href={pages.roadmap.path}>roadmap</Link>, and what each version brought is in
             the <Link href={pages.changelog.path}>changelog</Link>. Wondering whether your provider works? See the{' '}
             <Link href={pages.faq.path}>questions and answers</Link>, or read{' '}
-            <Link href={pages.about.path}>why Telex is built this way</Link>.
+            <Link href={pages.about.path}>why Telex is built this way</Link>. Moving from{' '}
+            <Link href={pages.thunderbird.path}>Thunderbird</Link> or <Link href={pages.outlook.path}>Outlook</Link>?
+            Here is what comes along.
           </p>
         </aside>
       </div>

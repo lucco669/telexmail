@@ -59,7 +59,8 @@ export function Hero({ release, unknown = false }: { release: Release | null; un
         </div>
         <div className={s.side}>
           <p className={s.lead}>
-            Fast, local email for Windows and Linux. Offline search, a learning spam filter and rules you can preview.
+            A fast, local email client for <Link href={pages.windows.path}>Windows</Link> and{' '}
+            <Link href={pages.linux.path}>Linux</Link>. Offline search, a learning spam filter and rules you can preview.
           </p>
           <div className={s.actions}>
             <DownloadButton release={release} unknown={unknown} />

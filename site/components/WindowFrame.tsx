@@ -1,4 +1,3 @@
-import { LogoMark } from './Logo';
 import type { ShotTheme } from './Shot';
 import s from './WindowFrame.module.css';
 
@@ -7,7 +6,7 @@ export function WindowFrame({ title, theme = 'site', children }: { title: string
   return (
     <div className={s.window} data-theme={theme}>
       <div className={s.titlebar} aria-hidden="true">
-        <LogoMark size={14} />
+        <span className={s.mark} />
         <span className={s.title}>{title}</span>
         <span className={s.controls}>
           <svg viewBox="0 0 10 10"><path d="M0 5h10" /></svg>
