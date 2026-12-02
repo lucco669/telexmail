@@ -11,6 +11,8 @@ export type ShotTheme = 'site' | 'light' | 'dark';
 const W = 2560;
 const H = 1600;
 const DEFAULT_SIZES = '(max-width: 1224px) calc(100vw - 32px), 1160px';
+// Cover phone through wide gallery cards at 1× and 2× with fewer URLs in the initial HTML.
+const THUMB_WIDTHS = new Set(['640w', '1080w', '1920w']);
 
 /**
  * A screenshot in its light or dark variant, as a <picture> so only the visible file downloads.
@@ -23,6 +25,7 @@ export function Shot({
   theme = 'site',
   eager = false,
   poster = false,
+  thumbnail = false,
   sizes = DEFAULT_SIZES,
 }: {
   id: string;
@@ -30,6 +33,7 @@ export function Shot({
   theme?: ShotTheme;
   eager?: boolean;
   poster?: boolean;
+  thumbnail?: boolean;
   sizes?: string;
 }) {
   const choice = useThemeChoice();
@@ -46,8 +50,15 @@ export function Shot({
     src: posters[variant][2][format],
     srcSet: posters[variant].map((item) => `${item[format]} ${item.width}w`).join(', '),
   });
-  const dark = usePoster ? responsive('dark') : getImageProps({ ...common, quality: 90, src: `/screens/${id}-dark.webp` }).props;
-  const { srcSet, ...img } = usePoster ? responsive('light') : getImageProps({ ...common, quality: 90, src: `/screens/${id}-light.webp` }).props;
+  const screenshot = (variant: 'light' | 'dark') => {
+    const { props } = getImageProps({ ...common, quality: thumbnail ? 75 : 90, src: `/screens/${id}-${variant}.webp` });
+    if (!thumbnail || !props.srcSet) return props;
+    const candidates = props.srcSet.split(', ').filter((candidate) => THUMB_WIDTHS.has(candidate.split(' ')[1]));
+    if (!candidates.length) return props;
+    return { ...props, src: candidates.at(-1)!.split(' ')[0], srcSet: candidates.join(', ') };
+  };
+  const dark = usePoster ? responsive('dark') : screenshot('dark');
+  const { srcSet, ...img } = usePoster ? responsive('light') : screenshot('light');
   const darkAvif = usePoster ? responsive('dark', 'avifSrc') : null;
   const lightAvif = usePoster ? responsive('light', 'avifSrc') : null;
   return (

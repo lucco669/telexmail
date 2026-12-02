@@ -5,7 +5,7 @@ import { PageHeader } from '@/components/PageHeader';
 import type { Question } from '@/lib/content';
 import { pages } from '@/lib/pages';
 import { getLatestRelease, megabytes } from '@/lib/release';
-import { appLd, faqLd, pageMetadata } from '@/lib/seo';
+import { faqLd, pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata(pages.linux);
 
@@ -44,7 +44,7 @@ export default async function LinuxPage() {
         page={pages.linux}
         title="A fast email client for Linux."
         lead="Telex is a desktop email client for Linux that is dense, keyboard-first and local: mail stored in full on your disk, offline search, rules you can preview and a spam filter that learns on your PC. An AppImage that updates itself, or a .deb for Ubuntu and Debian."
-        extraLd={[appLd(release), faqLd(questions)]}
+        extraLd={[faqLd(questions)]}
       >
         <Link href={`${pages.download.path}#linux`} className="btn btn-primary">
           Download for Linux

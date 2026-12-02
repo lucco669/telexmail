@@ -14,11 +14,11 @@ const priority: Record<string, number> = {
   [pages.thunderbird.path]: 0.7,
 };
 
-// Every page. Pages that show screenshots list them, so image search can find them.
-// Omit lastModified until we track actual content changes; a deploy date isn't a page update.
+// Every indexable page, with its editorial revision date and any screenshot entries.
 export default function sitemap(): MetadataRoute.Sitemap {
   return Object.values(pages).map((p) => ({
     url: `${site.url}${p.path === '/' ? '/' : p.path}`,
+    lastModified: p.lastModified,
     changeFrequency: p.path === '/privacy' ? 'yearly' : 'weekly',
     priority: priority[p.path] ?? 0.6,
     ...(['/', '/features', '/screenshots'].includes(p.path) && { images: shots }),

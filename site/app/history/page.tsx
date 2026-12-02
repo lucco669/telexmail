@@ -7,7 +7,7 @@ import { PrintButton } from '@/components/PrintButton';
 import { Shot } from '@/components/Shot';
 import { chapters, glossary, historySources, type HistorySourceId } from '@/lib/history';
 import { pages } from '@/lib/pages';
-import { breadcrumbLd, pageMetadata } from '@/lib/seo';
+import { breadcrumbLd, pageMetadata, webPageLd } from '@/lib/seo';
 import { site } from '@/lib/site';
 import s from './page.module.css';
 
@@ -46,9 +46,11 @@ export default function HistoryPage() {
   const sourceGroups = [...new Set(historySources.map((source) => source.group))];
   return (
     <article className={s.page}>
-      <JsonLd items={[breadcrumbLd(pages.history), {
+      <JsonLd items={[webPageLd(pages.history), breadcrumbLd(pages.history), {
         '@type': 'Article', '@id': `${site.url}/history#article`, headline: 'Before the inbox, there was telex.',
         description: pages.history.description, inLanguage: 'en', url: `${site.url}/history`,
+        datePublished: '2026-10-11', dateModified: pages.history.lastModified,
+        mainEntityOfPage: { '@id': `${site.url}/history#webpage` },
         image: `${site.url}/history/teleprinter.webp`, author: { '@type': 'Organization', name: site.name },
         about: ['Telex', 'Telegraphy', 'Email', 'Written communication'],
         citation: historySources.map((source) => source.url),

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { KEY, sitemapUrls } from './indexnow.mjs';
+import { KEY, selectUrls, sitemapUrls } from './indexnow.mjs';
 
 test('the IndexNow key file in public/ holds the key the script sends', async () => {
   assert.match(KEY, /^[0-9a-f]{32}$/);
@@ -20,4 +20,15 @@ test('IndexNow sends the sitemap pages, not their image entries', () => {
 </url>
 </urlset>`;
   assert.deepEqual(sitemapUrls(xml), ['https://telexmail.app/', 'https://telexmail.app/features']);
+});
+
+test('IndexNow submits only canonical live sitemap pages', () => {
+  const origin = 'https://telexmail.app';
+  const xml = `<urlset><url><loc>${origin}/</loc></url><url><loc>${origin}/features</loc></url></urlset>`;
+  assert.deepEqual(selectUrls(origin, xml, []), [`${origin}/`, `${origin}/features`]);
+  assert.deepEqual(selectUrls(origin, xml, ['/features', '/features']), [`${origin}/features`]);
+  for (const path of ['//example.org/', '/features?test=1', '/demo-app/index.html', '/other/../features']) {
+    assert.throws(() => selectUrls(origin, xml, [path]), /canonical page/);
+  }
+  assert.throws(() => selectUrls(origin, xml.replace('/features', '@example.org/features'), []), /noncanonical URL/);
 });

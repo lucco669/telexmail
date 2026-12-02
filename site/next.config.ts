@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { pages } from './lib/pages';
 
 // With a custom domain attached, the project's *.vercel.app address serves the same page; keep
 // search engines on the custom domain. (Vercel already hides preview deployments from them.)
@@ -73,6 +74,9 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     const rules = [];
+    for (const { path, lastModified } of Object.values(pages)) {
+      rules.push({ source: path, headers: [{ key: 'Last-Modified', value: new Date(lastModified).toUTCString() }] });
+    }
     // Not in development: the dev server needs eval for fast refresh.
     if (process.env.NODE_ENV === 'production') {
       rules.push({ source: '/:path*', headers: securityHeaders });

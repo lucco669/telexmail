@@ -11,7 +11,7 @@ import { WhatsNew } from '@/components/WhatsNew';
 import { homeScreens, screens } from '@/lib/content';
 import { pages } from '@/lib/pages';
 import { getReleaseInfo } from '@/lib/release';
-import { appLd, organizationLd, pageMetadata, websiteLd } from '@/lib/seo';
+import { organizationLd, pageMetadata, webPageLd, websiteLd } from '@/lib/seo';
 
 export const metadata = pageMetadata(pages.home);
 
@@ -22,7 +22,7 @@ export default async function Home() {
   const unknown = !live && !release;
   return (
     <>
-      <JsonLd items={[organizationLd(), websiteLd(), appLd(release)]} />
+      <JsonLd items={[organizationLd(), websiteLd(), webPageLd(pages.home)]} />
       <Hero release={release} unknown={unknown} />
       <div className="home-sections">
         <Performance release={release} />

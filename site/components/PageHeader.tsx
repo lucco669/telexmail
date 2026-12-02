@@ -1,6 +1,6 @@
 import { PageLink as Link } from '@/components/PageNavigation';
 import type { PageInfo } from '@/lib/pages';
-import { breadcrumbLd } from '@/lib/seo';
+import { breadcrumbLd, webPageLd } from '@/lib/seo';
 import { JsonLd } from './JsonLd';
 import s from './PageHeader.module.css';
 
@@ -24,7 +24,7 @@ export function PageHeader({
 }) {
   return (
     <header className={`container ${s.head}${compact ? ` ${s.compact}` : ''}`}>
-      <JsonLd items={[breadcrumbLd(page), ...extraLd]} />
+      <JsonLd items={[webPageLd(page), breadcrumbLd(page), ...extraLd]} />
       <nav aria-label="Breadcrumb" className={s.crumbs}>
         <ol>
           <li>

@@ -7,7 +7,7 @@ import { WindowFrame } from '@/components/WindowFrame';
 import { providers, screens, versions } from '@/lib/content';
 import { pages } from '@/lib/pages';
 import { allReleasesPage, getReleaseInfo, megabytes } from '@/lib/release';
-import { appLd, pageMetadata } from '@/lib/seo';
+import { pageMetadata } from '@/lib/seo';
 import { site } from '@/lib/site';
 import { versionAnchor } from '@/lib/versions';
 import s from './page.module.css';
@@ -45,7 +45,6 @@ export default async function DownloadPage() {
             'The first preview build is being finished. The installer will appear right here: this page checks for new releases every hour.'
           )
         }
-        extraLd={[appLd(latest)]}
       />
 
       <section className={`container ${s.get}`} aria-label="Downloads">

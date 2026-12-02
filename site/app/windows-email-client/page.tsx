@@ -6,7 +6,7 @@ import type { Question } from '@/lib/content';
 import { pages } from '@/lib/pages';
 import { mib, performance, ramSavedPercent, seconds } from '@/lib/performance';
 import { getLatestRelease, megabytes } from '@/lib/release';
-import { appLd, faqLd, pageMetadata } from '@/lib/seo';
+import { faqLd, pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata(pages.windows);
 
@@ -47,7 +47,7 @@ export default async function WindowsPage() {
         page={pages.windows}
         title="A fast email client for Windows."
         lead="Telex is a free desktop email client for Windows 10 and 11, built for people who get a lot of mail: dense lists, a key for every action, rules you can preview, and your mail stored on your own disk so search works offline."
-        extraLd={[appLd(release), faqLd(questions)]}
+        extraLd={[faqLd(questions)]}
       >
         <Link href={pages.download.path} className="btn btn-primary">
           Download for Windows{installer ? ` (${megabytes(installer.size)})` : ''}

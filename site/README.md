@@ -19,7 +19,7 @@ npm run themes     # measure the app's themes again into lib/themes.json (the ac
 
 ## Where things are
 
-- `lib/pages.ts`: every page's address, menu label, title, description and link-preview line.
+- `lib/pages.ts`: every page's address, menu label, title, description, revision date and link-preview line.
   The header, footer, sitemap, breadcrumbs and preview images all read it. Add a page here first.
 - `lib/site.ts`: name, keywords, site URL, contact address, the GitHub repo that holds releases.
 - `lib/content.ts`: features, feature rows, shortcuts and tips, screenshot captions, the versions
@@ -37,7 +37,7 @@ npm run themes     # measure the app's themes again into lib/themes.json (the ac
 - `lib/release.ts`: reads the GitHub releases that have an `.exe` or `.msi`, with their AppImage
   and .deb (checked hourly). `lib/known-release.ts`: the newest release, for when GitHub can't be
   asked while the site is built (see "Making the download button live").
-- `lib/seo.ts`: per-page metadata and the structured data (breadcrumbs, app, website, FAQ).
+- `lib/seo.ts`: per-page metadata and structured data for pages, breadcrumbs, the project, the site and FAQs.
 - `lib/theme.ts`: the light/dark choice. It is `data-theme` on `<html>`, saved in localStorage
   and set before the first paint by the script in `app/layout.tsx`; tokens are in `app/globals.css`.
 - The guides (`/windows-email-client`, `/linux-email-client`, `/outlook-alternative`,
@@ -208,14 +208,16 @@ domain separately. Method, limitations and measurements are in
 ## SEO
 
 Each page exports `pageMetadata(pages.x)` (`lib/seo.ts`): title, description, canonical URL, Open
-Graph and Twitter cards; its preview image is the `opengraph-image.png` next to it. Subpages get
-a visible breadcrumb and a BreadcrumbList; the home and download pages describe the app
-(SoftwareApplication, with a zero-price offer for the free preview and no invented ratings),
-the FAQ page its questions (FAQPage). Next.js generates `robots.txt`,
+Graph and Twitter cards. Its preview image is the `opengraph-image.png` next to it. Pages get
+WebPage markup, subpages get a visible breadcrumb and BreadcrumbList, and FAQ sections describe
+their questions. The home page describes the project and website. Google's software rich result
+requires a genuine, visible review or aggregate rating, so the app's landing, download and
+platform guides use page markup. Next.js generates `robots.txt`,
 `sitemap.xml` (every page, screenshots as image entries) and `manifest.webmanifest` from `app/`. With
 a custom domain attached, the `*.vercel.app` address answers with `X-Robots-Tag: noindex`, so
-only your domain gets indexed. The sitemap omits `lastmod` until actual page-update dates are
-tracked; rebuilding the site does not mean every page's content changed.
+only your domain gets indexed. `lib/pages.ts` supplies sitemap `lastmod`, WebPage `dateModified`
+and the HTTP `Last-Modified` header. Update the date when the page's main content or structured
+data changes, including release edits. Leave it as is for routine builds.
 
 Canonical URLs default to `https://telexmail.app` in every environment, including local builds
 and previews. Only `NEXT_PUBLIC_SITE_URL` overrides that origin; a Vercel deployment alias is
@@ -227,6 +229,7 @@ contrast tables load on opening a disclosure, from prerendered
 `/accessibility/contrast/<theme>.json` evidence files (intentionally `noindex`, outside the
 sitemap). The JSON links also work without JavaScript. This keeps the page below the audit
 crawler's 600 KB HTML limit rather than sending all 2,170 measurement rows twice in HTML/RSC.
+The embedded `/demo-app/` is also `noindex`. `/demo` is its public landing page.
 Run `npm run test:seo` for the canonical-origin and JSON-LD script-escaping regressions.
 After `npm run build`, run `npm run check:seo` to verify every public page's metadata, headings,
 canonical, sitemap inclusion, JSON-LD, original images and the 600 KB HTML budget.
@@ -239,9 +242,10 @@ schedule. The key is in `scripts/indexnow.mjs` (`KEY`) and served from
 `public/<key>.txt`; it is public by design, and `npm run test:seo` checks the two agree.
 
 `node scripts/indexnow.mjs` reads the live `sitemap.xml`, checks the live site serves the key, and
-sends every page to `api.indexnow.org` (shared by all the engines). Give paths to send only those
-(`node scripts/indexnow.mjs /features /download`); `--dry-run` sends nothing. A failure is printed
-but exits 0. To send after every deploy, set the Coolify application's **Post-deployment
+sends every canonical page to `api.indexnow.org` (shared by all the engines). Give paths to send
+only those pages (`node scripts/indexnow.mjs --strict /features /download`). `--dry-run` previews
+the batch. `--strict` makes a submission failure exit nonzero. The default keeps a post-deploy
+notification failure from failing the deploy. To send after every deploy, set the Coolify application's **Post-deployment
 command** to `node scripts/indexnow.mjs`: it runs in the new container once it is up. Submit only
 after real deploys: the engines slow down sites that send unchanged pages over and over. To use
 a new key, put a new 8–128 character hex key in `KEY` and in a `public/<key>.txt` holding just

@@ -8,6 +8,8 @@ export type PageInfo = {
   title: string;
   /** Meta description, at most about 155 characters. */
   description: string;
+  /** Date of the last significant update to the page's main content or structured data. */
+  lastModified: string;
   /** Big line on the page's link preview image. */
   ogTitle: string;
   /** Screenshot on the link preview image (public/screens/<id>-light.webp). */
@@ -19,6 +21,7 @@ export type PageInfo = {
 export const pages = {
   home: {
     path: '/',
+    lastModified: '2026-12-02',
     label: 'Home',
     title: 'Telex – fast email client for Windows and Linux',
     description:
@@ -28,6 +31,7 @@ export const pages = {
   },
   features: {
     path: '/features',
+    lastModified: '2026-11-27',
     label: 'Features',
     title: 'Features of a fast, keyboard-driven email client',
     description:
@@ -37,6 +41,7 @@ export const pages = {
   },
   demo: {
     path: '/demo',
+    lastModified: '2026-10-28',
     label: 'Live demo',
     title: 'Live demo: try Telex in your browser',
     description:
@@ -46,6 +51,7 @@ export const pages = {
   },
   keyboard: {
     path: '/keyboard',
+    lastModified: '2026-11-18',
     label: 'Keyboard',
     title: 'Keyboard shortcuts for fast email',
     description:
@@ -55,6 +61,7 @@ export const pages = {
   },
   performance: {
     path: '/performance',
+    lastModified: '2026-10-28',
     label: 'Performance',
     title: 'Performance: small footprint, measured speed',
     description: 'Telex with 100,000 messages: real desktop startup, search, navigation and whole-app memory measurements, with comparison data and a repeatable method.',
@@ -63,6 +70,7 @@ export const pages = {
   },
   screenshots: {
     path: '/screenshots',
+    lastModified: '2026-12-02',
     label: 'Screenshots',
     title: 'Screenshots in light and dark',
     description:
@@ -72,6 +80,7 @@ export const pages = {
   },
   accessibility: {
     path: '/accessibility',
+    lastModified: '2026-10-28',
     label: 'Accessibility',
     title: 'Accessibility: fourteen themes, all WCAG 2.2',
     description:
@@ -81,6 +90,7 @@ export const pages = {
   },
   download: {
     path: '/download',
+    lastModified: '2026-12-02',
     label: 'Download',
     title: 'Download the email client for Windows and Linux',
     description:
@@ -90,6 +100,7 @@ export const pages = {
   },
   changelog: {
     path: '/changelog',
+    lastModified: '2026-11-18',
     label: 'Changelog',
     title: 'Changelog: what’s new in each version',
     description:
@@ -99,6 +110,7 @@ export const pages = {
   },
   roadmap: {
     path: '/roadmap',
+    lastModified: '2026-11-18',
     label: 'Roadmap',
     title: 'Roadmap: what’s done and what’s next',
     description:
@@ -108,6 +120,7 @@ export const pages = {
   },
   faq: {
     path: '/faq',
+    lastModified: '2026-10-28',
     label: 'FAQ',
     title: 'Questions and answers',
     description:
@@ -117,6 +130,7 @@ export const pages = {
   },
   about: {
     path: '/about',
+    lastModified: '2026-11-18',
     label: 'About',
     title: 'About: a mail client built like a tool',
     description:
@@ -126,6 +140,7 @@ export const pages = {
   },
   history: {
     path: '/history',
+    lastModified: '2026-10-15',
     label: 'Telex & email history',
     title: 'Telex, email and the history of written messages',
     description:
@@ -136,6 +151,7 @@ export const pages = {
   },
   security: {
     path: '/security',
+    lastModified: '2026-11-18',
     label: 'Privacy & security',
     title: 'Privacy & security: protections and evidence',
     description:
@@ -145,6 +161,7 @@ export const pages = {
   },
   privacy: {
     path: '/privacy',
+    lastModified: '2026-10-28',
     label: 'Privacy',
     title: 'Privacy: what the app and website store and send',
     description:
@@ -154,6 +171,7 @@ export const pages = {
   },
   windows: {
     path: '/windows-email-client',
+    lastModified: '2026-12-02',
     label: 'Email client for Windows',
     title: 'Free email client for Windows 10 and 11',
     description:
@@ -163,6 +181,7 @@ export const pages = {
   },
   linux: {
     path: '/linux-email-client',
+    lastModified: '2026-12-02',
     label: 'Email client for Linux',
     title: 'Email client for Linux: AppImage and .deb',
     description:
@@ -172,6 +191,7 @@ export const pages = {
   },
   outlook: {
     path: '/outlook-alternative',
+    lastModified: '2026-11-27',
     label: 'Coming from Outlook',
     title: 'Outlook alternative: bring your .pst mail along',
     description:
@@ -181,6 +201,7 @@ export const pages = {
   },
   thunderbird: {
     path: '/thunderbird-alternative',
+    lastModified: '2026-11-27',
     label: 'Coming from Thunderbird',
     title: 'Thunderbird alternative: move in, keep your filters',
     description:
@@ -190,6 +211,7 @@ export const pages = {
   },
   license: {
     path: '/license',
+    lastModified: '2026-10-28',
     label: 'License',
     title: 'License: free to use, all rights reserved',
     description:
