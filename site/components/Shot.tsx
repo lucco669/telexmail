@@ -1,6 +1,7 @@
 'use client';
 
 import { getImageProps } from 'next/image';
+import type { Screen } from '@/lib/content';
 import { useResolvedTheme, useThemeChoice } from '@/lib/theme';
 import posters from '@/lib/hero-posters.json';
 
@@ -20,22 +21,21 @@ const THUMB_WIDTHS = new Set(['640w', '1080w', '1920w']);
  * over right after.
  */
 export function Shot({
-  id,
-  alt,
+  screen,
   theme = 'site',
   eager = false,
   poster = false,
   thumbnail = false,
   sizes = DEFAULT_SIZES,
 }: {
-  id: string;
-  alt: string;
+  screen: Pick<Screen, 'id' | 'alt'>;
   theme?: ShotTheme;
   eager?: boolean;
   poster?: boolean;
   thumbnail?: boolean;
   sizes?: string;
 }) {
+  const { id, alt } = screen;
   const choice = useThemeChoice();
   const site = useResolvedTheme();
   const want = theme === 'site' ? (choice === 'system' ? null : site) : theme;

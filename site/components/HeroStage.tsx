@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import dynamic from 'next/dynamic';
 import { PageLink as Link } from '@/components/PageNavigation';
+import { hero } from '@/lib/content';
 import { Shot } from './Shot';
 import { WindowFrame } from './WindowFrame';
 import s from './HeroStage.module.css';
@@ -10,7 +11,12 @@ import s from './HeroStage.module.css';
 // Wide enough for the app's window to be usable in place; narrower screens open the demo page.
 const WIDE = '(min-width: 900px)';
 const DemoFrame = dynamic(() => import('./DemoFrame').then((module) => module.DemoFrame), {
-  loading: () => <div aria-busy="true"><WindowFrame title="Starting Telex…"><Shot id="inbox" alt="Loading the Telex live demo." eager poster /></WindowFrame></div>,
+  loading: () => (
+    <div>
+      <span className="visually-hidden" role="status">Starting Telex…</span>
+      <WindowFrame title="Starting Telex…"><Shot screen={hero} eager poster /></WindowFrame>
+    </div>
+  ),
 });
 
 /**
@@ -18,11 +24,11 @@ const DemoFrame = dynamic(() => import('./DemoFrame').then((module) => module.De
  * first paint (and the page's largest image); the demo loads only on a click. Without script, or on
  * a narrow screen, it is a link to the demo page.
  */
-export function HeroStage({ id, title, demoPath }: { id: string; title: string; demoPath: string }) {
+export function HeroStage({ demoPath }: { demoPath: string }) {
   const [live, setLive] = useState(false);
   if (live) return <DemoFrame />;
   return (
-    <WindowFrame title={title}>
+    <WindowFrame title={hero.title}>
       <Link
         href={demoPath}
         className={s.poster}
@@ -32,7 +38,7 @@ export function HeroStage({ id, title, demoPath }: { id: string; title: string; 
           setLive(true);
         }}
       >
-        <Shot id={id} alt="Telex main window: folder tree, message list and the selected message." eager poster />
+        <Shot screen={hero} eager poster />
         <span className={s.cta}>
           <span className={s.play} aria-hidden="true">
             <svg viewBox="0 0 16 16">

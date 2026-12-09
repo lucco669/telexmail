@@ -16,6 +16,8 @@ export type PageInfo = {
   ogScreen: string;
   /** Optional editorial image in public/, in place of an app screenshot. */
   ogImage?: string;
+  /** Description of the visible crop when it omits details in the screenshot's alt text. */
+  ogAlt?: string;
 };
 
 export const pages = {
@@ -158,6 +160,7 @@ export const pages = {
       'Inspect Telex’s local scam checks, link protections and release security gates: scans, native webview tests, parser fuzzing, source and current limits.',
     ogTitle: 'Privacy & security. Evidence you can inspect.',
     ogScreen: 'links',
+    ogAlt: 'Telex showing a high scam-risk warning above an email posing as a subscription notice.',
   },
   privacy: {
     path: '/privacy',

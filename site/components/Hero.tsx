@@ -1,5 +1,5 @@
 import { PageLink as Link } from '@/components/PageNavigation';
-import { facts, hero, versions } from '@/lib/content';
+import { facts, versions } from '@/lib/content';
 import { pages } from '@/lib/pages';
 import { megabytes, type Release } from '@/lib/release';
 import { isReleased, versionAnchor, versionName } from '@/lib/versions';
@@ -76,7 +76,7 @@ export function Hero({ release, unknown = false }: { release: Release | null; un
 
       <div className={s.stage}>
         <div className="container">
-          <HeroStage id={hero.id} title={hero.title} demoPath={pages.demo.path} />
+          <HeroStage demoPath={pages.demo.path} />
         </div>
         <div className="container">
           <ul className={s.facts} aria-label="What you get">

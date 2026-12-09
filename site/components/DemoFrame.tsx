@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { hero } from '@/lib/content';
 import { useResolvedTheme, type Theme } from '@/lib/theme';
 import { Shot } from './Shot';
 import { WindowFrame } from './WindowFrame';
@@ -84,9 +85,9 @@ export function DemoFrame() {
       </div>
       <WindowFrame title={title}>
         <div className={s.viewport}>
-          <div className={s.poster} data-hidden={ready || undefined} aria-hidden="true">
-            <Shot id="inbox" alt="" eager sizes="(max-width: 1224px) calc(100vw - 32px), 1160px" />
-            <span className={s.starting}>Starting Telex…</span>
+          <div className={s.poster} data-hidden={ready || undefined} aria-hidden={ready || undefined}>
+            <Shot screen={hero} eager sizes="(max-width: 1224px) calc(100vw - 32px), 1160px" />
+            <span className={s.starting} role="status">Starting Telex…</span>
           </div>
           {started && (
             <iframe

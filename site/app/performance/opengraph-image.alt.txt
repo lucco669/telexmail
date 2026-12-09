@@ -1,1 +1,1 @@
-Telex performance with 100,000 messages: 128 MiB whole-app idle ram; 0.48 s inbox ready; 270 ms full-text search. Measured on one Windows PC.
+Telex benchmark with 100,000 messages on one Windows PC. Whole-app idle RAM: 128 MiB (private RAM · all processes). Inbox ready: 0.48 s (median repeat launch). Full-text search: 270 ms (slowest median of 3 queries).

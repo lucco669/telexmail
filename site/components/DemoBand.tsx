@@ -33,7 +33,7 @@ export function DemoBand() {
         </header>
         <Link href={pages.demo.path} className={s.preview} tabIndex={-1} aria-hidden="true">
           <WindowFrame title={thread.title}>
-            <Shot id={thread.id} alt="" sizes="(max-width: 960px) calc(100vw - 32px), 640px" />
+            <Shot screen={thread} sizes="(max-width: 960px) calc(100vw - 32px), 640px" />
           </WindowFrame>
           <span className={s.play}>
             <svg viewBox="0 0 16 16" aria-hidden="true">

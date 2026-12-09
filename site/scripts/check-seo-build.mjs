@@ -34,6 +34,11 @@ for (const p of Object.values(pages)) {
   assert.equal(desc.length, 1, `${p.path}: one description`);
   assert.ok(desc[0].content && !descriptions.has(desc[0].content), `${p.path}: unique description`);
   descriptions.add(desc[0].content);
+  for (const [key, type] of [['property', 'og:image:alt'], ['name', 'twitter:image:alt']]) {
+    const alts = tags.filter((tag) => tag[key] === type);
+    assert.equal(alts.length, 1, `${p.path}: one ${type}`);
+    assert.ok(alts[0].content?.trim(), `${p.path}: nonempty ${type}`);
+  }
   assert.ok(!tags.some((tag) => ['robots', 'googlebot'].includes(tag.name) && /\bnoindex\b/i.test(tag.content)), `${p.path}: indexable`);
   const canonical = tags.filter((tag) => tag.rel === 'canonical');
   assert.equal(canonical.length, 1, `${p.path}: one canonical`);
@@ -64,16 +69,29 @@ for (const p of Object.values(pages)) {
   }
   for (const [tag] of html.matchAll(/<(?:img|source)\b[^>]*>/g)) {
     const attr = attributes(tag);
+    const isImage = tag.startsWith('<img');
+    if (isImage) assert.ok(Object.hasOwn(attr, 'alt'), `${p.path}: image needs an alt attribute (${attr.src})`);
     const urls = [attr.src, ...(attr.srcSet ?? attr.srcset ?? '').split(',').map((part) => part.trim().split(' ')[0])].filter(Boolean);
     for (const src of urls) {
       const image = new URL(src.replaceAll('&amp;', '&'), origin);
       const path = image.pathname === '/_next/image' ? image.searchParams.get('url') : image.pathname;
+      if (isImage && src === attr.src && /^\/(?:screens\/|posters\/|history\/(?:teleprinter|night-shift)\.webp$)/.test(path ?? '')) {
+        assert.ok(attr.alt.trim(), `${p.path}: missing description for ${path}`);
+      }
       if (['/screens/', '/history/', '/posters/'].some((prefix) => path?.startsWith(prefix))) images.add(path);
     }
   }
 }
 
 const demo = await readFile(new URL('public/demo-app/index.html', root), 'utf8');
+assert.equal([...demo.matchAll(/<h1\b[^>]*>\s*[^<\s][^<]*<\/h1>/g)].length, 1, 'embedded demo has a named H1');
+const demoDescriptions = [...demo.matchAll(/<meta\b[^>]*>/g)].map(([tag]) => attributes(tag)).filter((tag) => tag.name === 'description');
+assert.equal(demoDescriptions.length, 1, 'embedded demo has one description');
+assert.ok(demoDescriptions[0].content?.trim(), 'embedded demo description is nonempty');
+for (const [tag] of demo.matchAll(/<img\b[^>]*>/g)) {
+  const attr = attributes(tag);
+  assert.ok(Object.hasOwn(attr, 'alt'), `embedded demo: image needs an alt attribute (${attr.src})`);
+}
 assert.match(demo, /<meta name="robots" content="noindex">/, 'embedded demo is noindex');
 assert.ok(routes.headers.some(({ source, headers }) => source === '/demo-app/:path*' && headers.some(({ key, value }) => key === 'X-Robots-Tag' && value === 'noindex')), 'embedded demo noindex header');
 const { themes } = JSON.parse(await readFile(new URL('lib/themes.json', root), 'utf8'));
@@ -83,5 +101,5 @@ for (const { id } of themes) {
 }
 for (const path of images) await access(new URL(`public${path}`, root));
 console.log(`${titles.size} public pages: unique metadata, one H1, self canonicals, revision dates, indexing and JSON-LD verified.`);
-console.log(`${themes.length} theme evidence files and the embedded demo: noindex verified.`);
-console.log(`${images.size} original images exist. Largest HTML: ${largest.path}, ${largest.bytes} bytes (limit 600000).`);
+console.log(`${themes.length} theme evidence files and the embedded demo: noindex verified. Demo heading and description verified.`);
+console.log(`${images.size} original images exist. Page image attributes and social image descriptions verified. Largest HTML: ${largest.path}, ${largest.bytes} bytes (limit 600000).`);

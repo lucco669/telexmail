@@ -34,13 +34,15 @@ writeFileSync(join(out, 'demo-data.js'),
   `// The demo mailbox (site/scripts/demo-mailbox.json) and the app version, for backend.js.\n`
   + `window.TELEX_DEMO_DATA = ${JSON.stringify({ version, mailbox })};\n`);
 
-// The page: its title, kept out of search results, and the stand-in loaded before boot.js
+// The page: its own metadata and heading, and the stand-in loaded before boot.js
 // (which reads the look the stand-in saves).
 const html = readFileSync(join(uiDir, 'index.html'), 'utf8');
+const heading = '<h1 class="vh">Telex live demo</h1>';
 const page = html
-  .replace(/<title>[^<]*<\/title>/, '<title>Telex – live demo</title>\n  <meta name="robots" content="noindex">')
+  .replace(/<title>[^<]*<\/title>/, '<title>Telex – live demo</title>\n  <meta name="description" content="Try the Telex email client with a sample mailbox. Read, search and organize demo messages or try keyboard shortcuts in your browser.">\n  <meta name="robots" content="noindex">')
+  .replace('<div class="win" id="win">', `${heading}\n<div class="win" id="win">`)
   .replace('<script src="boot.js"></script>', '<script src="demo-data.js"></script><script src="backend.js"></script><script src="boot.js"></script>');
-for (const [what, ok] of [['title', page.includes('Telex – live demo')], ['backend', page.includes('src="backend.js"')]]) {
+for (const [what, ok] of [['title', page.includes('<title>Telex – live demo</title>')], ['heading', page.includes(heading)], ['backend', page.includes('src="backend.js"')]]) {
   if (!ok) throw new Error(`ui/index.html changed: couldn't put the ${what} in. Update scripts/demo.mjs.`);
 }
 writeFileSync(join(out, 'index.html'), page);

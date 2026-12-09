@@ -63,7 +63,7 @@ export default async function FeaturesPage() {
               </div>
               <div className={s.shot}>
                 <WindowFrame title={screen.title}>
-                  <Shot id={screen.id} alt={`Telex: ${screen.caption}`} sizes={ROW_SIZES} />
+                  <Shot screen={screen} sizes={ROW_SIZES} />
                 </WindowFrame>
               </div>
             </section>

@@ -196,7 +196,7 @@ export function NightShift() {
     if (event.key === 'Escape' && playing) { event.preventDefault(); dispatch({ type: 'pause', at: timestamp() }); }
     if (event.altKey && /^[123]$/.test(event.key) && playing) { event.preventDefault(); dispatch({ type: 'select', index: Number(event.key) - 1, at: timestamp() }); }
   }}>
-    <Image src="/history/night-shift.webp" alt="" fill sizes="(max-width: 1224px) calc(100vw - 32px), 1160px" className={s.scene} />
+    <Image src="/history/night-shift.webp" alt="A desk lamp lights a teleprinter and punched paper tape beside a rain-streaked window overlooking the city at night." fill sizes="(max-width: 1224px) calc(100vw - 32px), 1160px" className={s.scene} />
     {effects && <NightShiftScene active={state.phase === 'ready' || playing} />}
     <div className={s.shade} aria-hidden="true" />
     <div className={s.grain} aria-hidden="true" />

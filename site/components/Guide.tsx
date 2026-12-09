@@ -37,7 +37,7 @@ export function GuideSection({
       {screen && (
         <figure className={s.shot}>
           <WindowFrame title={screen.title}>
-            <Shot id={screen.id} alt={`Telex: ${screen.caption}`} sizes={SHOT_SIZES} />
+            <Shot screen={screen} sizes={SHOT_SIZES} />
           </WindowFrame>
           <figcaption>{screen.caption}</figcaption>
         </figure>

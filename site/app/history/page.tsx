@@ -5,6 +5,7 @@ import { JsonLd } from '@/components/JsonLd';
 import { NightShift } from '@/components/NightShift';
 import { PrintButton } from '@/components/PrintButton';
 import { Shot } from '@/components/Shot';
+import { hero, teleprinterAlt } from '@/lib/content';
 import { chapters, glossary, historySources, type HistorySourceId } from '@/lib/history';
 import { pages } from '@/lib/pages';
 import { breadcrumbLd, pageMetadata, webPageLd } from '@/lib/seo';
@@ -65,7 +66,7 @@ export default function HistoryPage() {
           <div className={s.heroActions}><a href="#timeline" className="btn btn-primary">Explore the story <span aria-hidden="true">↓</span></a><a href="#night-shift" className={s.textLink}>Play Night Shift ↗</a><a href="#tape" className={s.textLink}>Try the paper tape ↗</a></div>
         </div>
         <figure className={s.heroFigure}>
-          <Image src="/history/teleprinter.webp" width={1536} height={1024} alt="Illustration of a mid-century mechanical teleprinter with a paper roll, dark keys and a curling strip of punched tape on an ivory desk." sizes="(max-width: 1224px) calc(100vw - 32px), 1160px" loading="eager" fetchPriority="high" />
+          <Image src="/history/teleprinter.webp" width={1536} height={1024} alt={teleprinterAlt} sizes="(max-width: 1224px) calc(100vw - 32px), 1160px" loading="eager" fetchPriority="high" />
           <figcaption><span>01 / THE WRITING MACHINE</span><span>Generated illustration · an imagined teleprinter, not an archival photograph.</span></figcaption>
         </figure>
         <div className={s.heroFacts}><p><strong>1790s → today</strong><span>Two centuries of sending words</span></p><p><strong>5 bits</strong><span>The classic telex alphabet</span></p><p><strong>One continuing idea</strong><span>Leave something the other end can read</span></p></div>
@@ -158,7 +159,7 @@ export default function HistoryPage() {
           <section className={`${s.section} ${s.namesake}`} aria-labelledby="namesake">
             <SectionTitle number="08" id="namesake" title="Why we call this mail client Telex." />
             <div className={s.prose}><p>The appeal is practical: type, transmit, keep a useful record. Our Telex is a modern email client built around a keyboard, compact lists and mail stored on your own disk. It connects to email services with IMAP and sends with SMTP.</p><p>Saved searches make those records easy to revisit. Rules match headers and attachments, with previews before they change mail. Optional threads keep related messages together, and local link inspection explains suspicious destinations without visiting them. <Link href={pages.features.path}>Explore the current features</Link> or <Link href={pages.security.path}>inspect their security limits and evidence</Link>.</p><p>The name is a reference to the earlier network. The paper tape in this site’s footer uses ITA2, including the same letters and figures shifts shown above. The app’s work happens in modern mailboxes; the old machines supply a useful reminder to make the tool direct, readable and responsive.</p></div>
-            <figure className={s.appShot}><Shot id="inbox" alt="The Telex email client with compact message rows, a folder list and a reading pane." sizes="(max-width: 900px) calc(100vw - 64px), 820px" /><figcaption>03 / TELEX TODAY · A desktop email client for Windows and Linux.</figcaption></figure>
+            <figure className={s.appShot}><Shot screen={hero} sizes="(max-width: 900px) calc(100vw - 64px), 820px" /><figcaption>03 / TELEX TODAY · A desktop email client for Windows and Linux.</figcaption></figure>
             <div className={s.endActions}><Link href={pages.demo.path} className="btn btn-primary">Try the live demo <span aria-hidden="true">→</span></Link><Link href={pages.about.path} className={s.textLink}>The ideas behind the app ↗</Link></div>
           </section>
 

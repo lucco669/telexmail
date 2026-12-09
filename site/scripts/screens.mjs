@@ -163,7 +163,7 @@ const scenes = {
       + '<ul><li><b>the kitchen</b>, with the new window</li><li>the <i>colours</i> for the hall</li></ul><div>See you at 10!</div><div><br></div><div>Sam</div>';
     await ui.wait(50);`,
   },
-  outbox: { run: `ui.pane(30); ui.folder('studio/outbox'); await ui.wait(100);` },
+  outbox: { run: `ui.pane(30); ui.click('[data-folder="*/outbox"]'); await ui.wait(200);` },
   comfortable: { settings: { density: 'comfortable' }, run: `ui.folder('home/inbox'); await ui.wait(100); ui.list.focus();` },
   // Settings on its first tab: every theme drawn in its own colors.
   settings: { run: `ui.click('#b-settings'); await ui.wait(150);` },
@@ -275,7 +275,7 @@ p{margin-top:22px;font-size:24px;line-height:1.4;color:#59636e}
 <div class="text"><div class="logo">${mark(44)}Telex</div><div class="eyebrow">${eyebrow}</div><h1>${title}</h1>
 <p>A compact, fast email client for Windows and Linux.</p></div>
 <div class="facts">Rust · Saved searches · Local scam checks · No tracking</div>
-<div class="win"><div class="tb">${mark(15)}${windowTitle}</div><img src="${shot}"></div>
+<div class="win" aria-hidden="true"><div class="tb">${mark(15)}${windowTitle}</div><img src="${shot}" alt=""></div>
 </body></html>`;
 }
 
@@ -315,8 +315,8 @@ const ogTargets = only.filter(arg => arg.startsWith('og:')).map(arg => `/${arg.s
 if (!only.length || only.includes('og') || ogTargets.length) {
   // Node loads these TypeScript files directly (they have no imports of their own).
   const { pages } = await import('../lib/pages.ts');
-  const { hero, screens } = await import('../lib/content.ts');
-  const windowTitles = Object.fromEntries([hero, ...screens].map((s) => [s.id, s.title]));
+  const { hero, screens, teleprinterAlt } = await import('../lib/content.ts');
+  const screensById = new Map([hero, ...screens].map((screen) => [screen.id, screen]));
   for (const p of Object.values(pages)) {
     if (ogTargets.length && !only.includes('og') && !ogTargets.includes(p.path)) continue;
     const dir = join(here, '../app', p.path === '/' ? '' : p.path.slice(1));
@@ -347,7 +347,8 @@ if (!only.length || only.includes('og') || ogTargets.length) {
         </g>
       </svg>`);
       await sharp(card).png().toFile(join(dir, 'opengraph-image.png'));
-      writeFileSync(join(dir, 'opengraph-image.alt.txt'), `Telex performance with 100,000 messages: ${facts.map(([, value, label]) => `${value} ${label.toLowerCase()}`).join('; ')}. Measured on one Windows PC.`);
+      writeFileSync(join(dir, 'opengraph-image.alt.txt'),
+        `Telex benchmark with 100,000 messages on one Windows PC. ${facts.map(([, value, label, note]) => `${label}: ${value} (${note.toLowerCase()}).`).join(' ')}`);
       console.log('app/performance/opengraph-image.png');
       continue;
     }
@@ -368,15 +369,17 @@ if (!only.length || only.includes('og') || ogTargets.length) {
       await sharp({ create: { width: 1200, height: 630, channels: 3, background: '#f3f5f8' } })
         .composite([{ input: art, left: 540, top: 0 }, { input: panel, left: 0, top: 0 }])
         .png().toFile(join(dir, 'opengraph-image.png'));
-      writeFileSync(join(dir, 'opengraph-image.alt.txt'), `Telex – ${p.ogTitle} An illustrative teleprinter beside the headline.`);
+      writeFileSync(join(dir, 'opengraph-image.alt.txt'), `Telex – ${p.ogTitle} ${teleprinterAlt}`);
       console.log(`app${p.path}/opengraph-image.png`);
       continue;
     }
     const file = join(work, `og-${p.label}.html`);
     const eyebrow = p.path === '/' ? 'Email for Windows and Linux' : p.label;
-    writeFileSync(file, ogPage({ eyebrow, title: p.ogTitle, screen: p.ogScreen, windowTitle: windowTitles[p.ogScreen] }));
+    const screen = screensById.get(p.ogScreen);
+    if (!screen) throw new Error(`${p.path}: unknown social preview screenshot ${p.ogScreen}`);
+    writeFileSync(file, ogPage({ eyebrow, title: p.ogTitle, screen: screen.id, windowTitle: screen.title }));
     shoot(browser, file, join(dir, 'opengraph-image.png'), [1200, 630], 1);
-    writeFileSync(join(dir, 'opengraph-image.alt.txt'), `Telex – ${p.ogTitle} A screenshot of the app next to the headline.`);
+    writeFileSync(join(dir, 'opengraph-image.alt.txt'), `Telex – ${p.ogTitle} ${p.ogAlt ?? screen.alt}`);
     console.log(`app${p.path === '/' ? '' : p.path}/opengraph-image.png`);
   }
 }

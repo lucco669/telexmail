@@ -79,7 +79,7 @@ export function Screens({ release, items: screens, total, galleryPath }: { relea
 
         <div role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${screen.id}`} className={s.panel}>
           <WindowFrame title={screen.title} theme={choice}>
-            <Shot key={screen.id} id={screen.id} alt={`Telex: ${screen.caption}`} theme={choice} />
+            <Shot key={screen.id} screen={screen} theme={choice} />
           </WindowFrame>
           <p className={s.caption}>
             <span className={s.counter}>

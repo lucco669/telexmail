@@ -111,7 +111,7 @@ export default async function DownloadPage() {
         </section>
         <div className={s.shot}>
           <WindowFrame title={account.title}>
-            <Shot id={account.id} alt={`Telex: ${account.caption}`} sizes="(max-width: 960px) calc(100vw - 32px), 600px" />
+            <Shot screen={account} sizes="(max-width: 960px) calc(100vw - 32px), 600px" />
           </WindowFrame>
           <p className={s.shotCaption}>{account.caption}</p>
         </div>

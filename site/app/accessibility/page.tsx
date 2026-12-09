@@ -138,7 +138,7 @@ export default function AccessibilityPage() {
             <li key={t.id} className={s.card}>
               <Image
                 src={`/screens/theme-${t.id}.webp`}
-                alt={`Telex in the ${about[t.id]?.name ?? t.id} theme: the folder list, the message list and a message.`}
+                alt={`Telex’s ${about[t.id]?.name ?? t.id} theme applied to the inbox, with the selected email open below the message list.`}
                 width={1280}
                 height={800}
                 sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1100px) 50vw, 380px"

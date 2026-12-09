@@ -46,9 +46,9 @@ export function Gallery({ items }: { items: Screen[] }) {
       <ul className={s.grid}>
         {items.map((sc, i) => (
           <li key={sc.id}>
-            <button type="button" className={s.card} onClick={() => show(i)} aria-label={`${sc.title}: open ${sc.label} screenshot full size`}>
+            <button type="button" className={s.card} onClick={() => show(i)} aria-label={`Open ${sc.label} screenshot full size`}>
               <WindowFrame title={sc.title} theme={choice}>
-                <Shot id={sc.id} alt="" theme={choice} sizes={THUMB_SIZES} thumbnail poster={i === 0} eager={i === 0} />
+                <Shot screen={sc} theme={choice} sizes={THUMB_SIZES} thumbnail poster={i === 0} eager={i === 0} />
               </WindowFrame>
             </button>
             <h2 className={s.label}>{sc.label}</h2>
@@ -73,7 +73,7 @@ export function Gallery({ items }: { items: Screen[] }) {
         <div className={s.viewer}>
           {viewerOpen && (
             <WindowFrame title={current.title} theme={choice}>
-              <Shot id={current.id} alt={`Telex: ${current.caption}`} theme={choice} sizes={VIEWER_SIZES} eager />
+              <Shot screen={current} theme={choice} sizes={VIEWER_SIZES} eager />
             </WindowFrame>
           )}
           <div className={s.viewerBar}>

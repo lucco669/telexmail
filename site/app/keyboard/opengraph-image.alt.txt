@@ -1,1 +1,1 @@
-Telex – One key per action. A screenshot of the app next to the headline.
+Telex – One key per action. A reply draft open below the inbox list, with recipient fields and a formatting toolbar.
