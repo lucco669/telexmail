@@ -96,6 +96,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Script
           src="https://stats.szram.uk/script.js"
           data-website-id="2f758525-dfe0-4e8f-ac75-a69453171fcf"
+          data-domains="telexmail.app"
           data-before-send="umamiBeforeSend"
           strategy="afterInteractive"
         />
