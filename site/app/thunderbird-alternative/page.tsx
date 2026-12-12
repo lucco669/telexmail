@@ -20,7 +20,7 @@ const questions: Question[] = [
   },
   {
     q: 'Will my POP3 mail be downloaded again?',
-    a: 'No. Telex reads Thunderbird’s popstate.dat, so messages Thunderbird already fetched are known by their UIDL, and the ones it left on the server stay there as before. The mail Thunderbird downloaded comes from your disk into the account’s folders in Telex.',
+    a: 'When Thunderbird’s popstate.dat is available, Telex can use its UIDLs to recognize mail that account already fetched. Local POP3 mail comes from the profile. Check the imported account’s leave-on-server setting before running both clients against it.',
   },
   {
     q: 'Which Thunderbird filters become Telex rules?',
@@ -43,8 +43,8 @@ export default function ThunderbirdPage() {
     <>
       <PageHeader
         page={pages.thunderbird}
-        title="Coming from Thunderbird."
-        lead="Telex is a fast, free email client for Windows and Linux, dense and driven from the keyboard. It finds your Thunderbird profile and brings your accounts, identities, Local Folders, filters, tags and address books along in one step, without touching the profile."
+        title="A Thunderbird alternative for mail and local folders."
+        lead="Try Telex alongside Thunderbird on Windows or Linux. Copy your Local Folders and supported filters, then see how the smaller interface and keyboard shortcuts feel with your own mail."
         extraLd={[faqLd(questions)]}
       >
         <Link href={pages.download.path} className="btn btn-primary">
@@ -77,7 +77,7 @@ export default function ThunderbirdPage() {
             {
               ok: true,
               title: 'Filters as rules',
-              text: 'With their names, order, conditions and actions, after the accounts have logged in once, so moves point at the right folders. Telex’s rules can then be previewed before they run.',
+              text: 'Supported filters keep their names and order. Telex reports skipped conditions or actions. Review folder destinations and run Preview before relying on an imported rule.',
             },
             {
               ok: true,
@@ -102,8 +102,8 @@ export default function ThunderbirdPage() {
           ]}
         />
         <p>
-          Server mail is downloaded from the server, not copied from the profile, so it arrives exactly as the
-          server has it. Moving in twice brings nothing twice.
+          Telex downloads IMAP mail from the server and copies Local Folders from your profile. Keep the
+          Thunderbird profile until you have checked both parts of the import.
         </p>
       </GuideSection>
 
@@ -115,12 +115,31 @@ export default function ThunderbirdPage() {
             bring one in. Later, it is in Settings › Import and export.
           </li>
           <li>Tick the accounts, folders, filters and address books you want. Trash and Junk start unticked.</li>
-          <li>Type each account’s password. Six accounts log in at a time, and each is checked before it is saved.</li>
+          <li>Type each selected account’s password. Telex checks the login before it saves the account.</li>
           <li>
             Tags come before the mail, so messages keep theirs. A report lists what came, what was already there and
             anything left out, with the reason.
           </li>
         </ol>
+      </GuideSection>
+
+      <GuideSection id="check" title="Check a folder, a filter and an account">
+        <p>
+          Start with a Local Folder whose contents you know. Open an old message with an attachment, then
+          check an address book entry and one tagged message. A folder that exists only in Thunderbird’s
+          profile will not reappear by signing in to the mail server.
+        </p>
+        <p>
+          Compare the import report with the filters you use every day. For a rule that moves incoming mail,
+          confirm its destination and preview its matches against the folder it should handle. If both clients
+          are still running, keep automatic filing in one place while you test.
+        </p>
+        <p>
+          Send and receive a test message before relying on Telex for a live account. Finish by opening an
+          imported message offline, or follow the{' '}
+          <Link href={pages.offlineSearch.path}>guide to offline search and local archives</Link> if your
+          older server mail is still missing.
+        </p>
       </GuideSection>
 
       <GuideSection id="lighter" title="Lighter on your PC" shot="filter">

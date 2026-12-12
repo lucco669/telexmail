@@ -1,9 +1,8 @@
 # Telex website
 
 The website for Telex: Next.js 16 (App Router), plain CSS with the app's color tokens, no other
-dependencies. Twenty prerendered pages (home, features, live demo, keyboard, performance, accessibility,
-screenshots, download, changelog, roadmap, FAQ, about, history, privacy, security, license, and four guides:
-Telex for Windows, for Linux, coming from Outlook, coming from Thunderbird), light and dark, with a download button
+dependencies. Prerendered pages in light and dark cover the app, its performance, support and history.
+Guides cover Windows, Linux, Outlook, Thunderbird and offline email search. A download button
 that finds the newest installer on its own, and a live demo that runs the app's own interface.
 
 ```
@@ -41,7 +40,7 @@ npm run themes     # measure the app's themes again into lib/themes.json (the ac
 - `lib/theme.ts`: the light/dark choice. It is `data-theme` on `<html>`, saved in localStorage
   and set before the first paint by the script in `app/layout.tsx`; tokens are in `app/globals.css`.
 - The guides (`/windows-email-client`, `/linux-email-client`, `/outlook-alternative`,
-  `/thunderbird-alternative`): pages for what people search before they find Telex, built from
+  `/thunderbird-alternative`, `/offline-email-search`): guides built from
   `components/Guide.tsx` (sections with a screenshot, what works and what doesn't, the other program's keys
   beside Telex's, the page's own questions as FAQPage data, links to the other guides). Keep them true to
   the app's importers (`../crates/telex-core/src/migrate/`) and to what isn't built yet; figures come from
@@ -277,7 +276,7 @@ only for the confirmed sources. See [custom rules](https://vercel.com/docs/verce
 [system bypass rules](https://vercel.com/docs/vercel-firewall/vercel-waf/system-bypass-rules).
 
 After publishing the rule and deploying code changes, rerun the full scan. The scanner should
-receive the real `200` HTML, read all 16 public sitemap URLs and load the page assets; the
+receive the real `200` HTML, read every public sitemap URL and load the page assets. The
 rendered title must be the page's title. Verify actual Googlebot access separately with
 Search Console's URL Inspection live test, and repeat PageSpeed against the current deployment.
 

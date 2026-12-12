@@ -59,8 +59,9 @@ export function Hero({ release, unknown = false }: { release: Release | null; un
         </div>
         <div className={s.side}>
           <p className={s.lead}>
-            A fast, local email client for <Link href={pages.windows.path}>Windows</Link> and{' '}
-            <Link href={pages.linux.path}>Linux</Link>. Offline search, a learning spam filter and rules you can preview.
+            Telex is a free desktop email client for <Link href={pages.windows.path}>Windows</Link> and{' '}
+            <Link href={pages.linux.path}>Linux</Link>. Read IMAP or POP3 mail, find downloaded messages offline
+            and preview your sorting rules before they move anything.
           </p>
           <div className={s.actions}>
             <DownloadButton release={release} unknown={unknown} />

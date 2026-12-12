@@ -23,17 +23,17 @@ export type PageInfo = {
 export const pages = {
   home: {
     path: '/',
-    lastModified: '2026-12-02',
+    lastModified: '2026-12-12',
     label: 'Home',
     title: 'Telex – fast email client for Windows and Linux',
     description:
-      'A fast, keyboard-driven email client for Windows and Linux: IMAP and POP3, offline search, rules you can preview and a local spam filter. Free, no Electron.',
+      'Free desktop email client for Windows and Linux. Read IMAP and POP3 mail, search it offline, preview sorting rules and train a spam filter on your PC.',
     ogTitle: 'Email at the speed of your keyboard.',
     ogScreen: 'inbox',
   },
   features: {
     path: '/features',
-    lastModified: '2026-11-27',
+    lastModified: '2026-12-12',
     label: 'Features',
     title: 'Features of a fast, keyboard-driven email client',
     description:
@@ -92,11 +92,11 @@ export const pages = {
   },
   download: {
     path: '/download',
-    lastModified: '2026-12-02',
+    lastModified: '2026-12-12',
     label: 'Download',
-    title: 'Download the email client for Windows and Linux',
+    title: 'Download Telex for Windows and Linux',
     description:
-      'Download Telex 0.9.24 for Windows or Linux: set a message aside while you read, security updates, spam and scam filtering, encrypted mail and upgrade notes.',
+      'Get the latest free Telex release for 64-bit Windows 10 and 11 or Linux. Choose an EXE, MSI, AppImage or .deb and check the download before installing.',
     ogTitle: 'Get Telex for Windows and Linux.',
     ogScreen: 'account',
   },
@@ -122,7 +122,7 @@ export const pages = {
   },
   faq: {
     path: '/faq',
-    lastModified: '2026-10-28',
+    lastModified: '2026-12-12',
     label: 'FAQ',
     title: 'Questions and answers',
     description:
@@ -174,7 +174,7 @@ export const pages = {
   },
   windows: {
     path: '/windows-email-client',
-    lastModified: '2026-12-02',
+    lastModified: '2026-12-12',
     label: 'Email client for Windows',
     title: 'Free email client for Windows 10 and 11',
     description:
@@ -184,33 +184,43 @@ export const pages = {
   },
   linux: {
     path: '/linux-email-client',
-    lastModified: '2026-12-02',
+    lastModified: '2026-12-12',
     label: 'Email client for Linux',
     title: 'Email client for Linux: AppImage and .deb',
     description:
-      'A fast, keyboard-driven email client for Linux: an AppImage that updates itself or a .deb for Ubuntu and Debian, with IMAP, POP3, offline search and rules.',
+      'Free desktop mail client for Linux with IMAP, POP3 and offline search. Choose an AppImage or a .deb, set up your keyring and bring in old mail.',
     ogTitle: 'A fast email client for Linux.',
     ogScreen: 'appearance',
   },
   outlook: {
     path: '/outlook-alternative',
-    lastModified: '2026-11-27',
+    lastModified: '2026-12-12',
     label: 'Coming from Outlook',
-    title: 'Outlook alternative: bring your .pst mail along',
+    title: 'Outlook alternative for IMAP and PST archives',
     description:
-      'Moving from Outlook to Telex: IMAP accounts, .pst mail and contacts come over in one step. What works today, and what waits for Microsoft sign-in.',
+      'Try Telex with a password-based IMAP account or import a classic Outlook PST archive. See what happens to contacts, calendars, rules and Microsoft 365.',
     ogTitle: 'Coming from Outlook.',
     ogScreen: 'local',
   },
   thunderbird: {
     path: '/thunderbird-alternative',
-    lastModified: '2026-11-27',
+    lastModified: '2026-12-12',
     label: 'Coming from Thunderbird',
     title: 'Thunderbird alternative: move in, keep your filters',
     description:
-      'Switch from Thunderbird to Telex: accounts, identities, Local Folders, filters, tags and address books come over in one step. Measured memory and speed.',
+      'Try Telex alongside Thunderbird on Windows or Linux. Import Local Folders and supported filters, check account compatibility and compare measured memory.',
     ogTitle: 'Coming from Thunderbird.',
     ogScreen: 'rule-preview',
+  },
+  offlineSearch: {
+    path: '/offline-email-search',
+    lastModified: '2026-12-12',
+    label: 'Offline email search',
+    title: 'Offline email search and local archives',
+    description:
+      'Find downloaded mail across accounts, save a search, fetch older IMAP messages and decide what to keep on your PC. Includes queries you can try.',
+    ogTitle: 'Find mail while you’re offline.',
+    ogScreen: 'saved-searches',
   },
   license: {
     path: '/license',
@@ -238,6 +248,7 @@ export const footerGroups: { title: string; items: FooterLink[] }[] = [
       { path: pages.linux.path, label: 'For Linux' },
       { path: pages.outlook.path, label: 'From Outlook' },
       { path: pages.thunderbird.path, label: 'From Thunderbird' },
+      pages.offlineSearch,
     ],
   },
   { title: 'Legal', items: [pages.privacy, pages.license, { path: '/privacy#cookies', label: 'Cookies' }] },

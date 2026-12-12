@@ -12,6 +12,8 @@ const sitemapDates = new Map(sitemapEntries.map(([, url, entry]) => [url, entry.
 assert.equal(sitemapEntries.length, Object.keys(pages).length, 'only public pages in sitemap');
 const routes = JSON.parse(await readFile(new URL('.next/routes-manifest.json', root), 'utf8'));
 const attributes = (tag) => Object.fromEntries([...tag.matchAll(/([\w:-]+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
+const blocksRobots = /\b(?:noindex|nofollow|none)\b/i;
+const robotsHeaders = routes.headers.filter(({ headers }) => headers.some(({ key, value }) => key.toLowerCase() === 'x-robots-tag' && blocksRobots.test(value)));
 const titles = new Set();
 const descriptions = new Set();
 let origin;
@@ -39,13 +41,18 @@ for (const p of Object.values(pages)) {
     assert.equal(alts.length, 1, `${p.path}: one ${type}`);
     assert.ok(alts[0].content?.trim(), `${p.path}: nonempty ${type}`);
   }
-  assert.ok(!tags.some((tag) => ['robots', 'googlebot'].includes(tag.name) && /\bnoindex\b/i.test(tag.content)), `${p.path}: indexable`);
+  assert.ok(!tags.some((tag) => /^(?:robots|googlebot(?:-news)?|bingbot)$/i.test(tag.name) && blocksRobots.test(tag.content)), `${p.path}: no indexing or link-following restrictions in metadata`);
   const canonical = tags.filter((tag) => tag.rel === 'canonical');
   assert.equal(canonical.length, 1, `${p.path}: one canonical`);
   const url = new URL(canonical[0].href);
   origin ??= url.origin;
   assert.equal(url.origin, origin, `${p.path}: consistent origin`);
   assert.equal(url.pathname, p.path, `${p.path}: self canonical`);
+  for (const { regex, has = [], source } of robotsHeaders) {
+    if (!new RegExp(regex).test(url.pathname)) continue;
+    const otherHost = has.some(({ type, value }) => type === 'host' && value && !new RegExp(`^(?:${value})$`, 'i').test(url.hostname));
+    assert.ok(otherHost, `${p.path}: public URL matches restrictive X-Robots-Tag rule ${source}`);
+  }
   assert.match(p.lastModified, /^\d{4}-\d{2}-\d{2}$/);
   const date = new Date(p.lastModified);
   assert.equal(date.toISOString().slice(0, 10), p.lastModified, `${p.path}: valid editorial date`);
@@ -58,7 +65,10 @@ for (const p of Object.values(pages)) {
   assert.equal(webPage?.dateModified, p.lastModified, `${p.path}: WebPage revision date`);
   if (p === pages.home) {
     const org = graph.find((item) => item['@type'] === 'Organization');
-    assert.ok(org?.name && org.description && org.sameAs?.length && org.logo?.url, 'home: Organization identity');
+    assert.ok(org?.['@id'] && org.name && org.description && org.sameAs?.length && org.logo?.url, 'home: Organization identity');
+    const website = graph.find((item) => item['@type'] === 'WebSite');
+    assert.equal(website?.publisher?.['@id'], org['@id'], 'home: WebSite links to Organization');
+    assert.equal(webPage.isPartOf?.['@id'], website['@id'], 'home: WebPage links to WebSite');
     await access(new URL(`public${new URL(org.logo.url).pathname}`, root));
   } else {
     const breadcrumb = graph.find((item) => item['@id'] === webPage.breadcrumb?.['@id']);
@@ -77,9 +87,18 @@ for (const p of Object.values(pages)) {
       const path = image.pathname === '/_next/image' ? image.searchParams.get('url') : image.pathname;
       if (isImage && src === attr.src && /^\/(?:screens\/|posters\/|history\/(?:teleprinter|night-shift)\.webp$)/.test(path ?? '')) {
         assert.ok(attr.alt.trim(), `${p.path}: missing description for ${path}`);
+        assert.ok(Number(attr.width) > 0 && Number(attr.height) > 0, `${p.path}: missing intrinsic dimensions for ${path}`);
       }
       if (['/screens/', '/history/', '/posters/'].some((prefix) => path?.startsWith(prefix))) images.add(path);
     }
+  }
+  if (p.path === '/screenshots') {
+    const dialog = html.match(/<dialog\b[^>]*>(.*?)<\/dialog>/s);
+    assert.ok(dialog && !/<img\b/.test(dialog[1]), `${p.path}: full-size image waits for the viewer to open`);
+    const galleryImages = [...html.matchAll(/<picture\b[^>]*>.*?(<img\b[^>]*>).*?<\/picture>/gs)].map(([, tag]) => attributes(tag));
+    const [first, ...thumbnails] = galleryImages;
+    assert.ok(first?.src?.startsWith('/posters/') && first.loading === 'eager' && first.fetchPriority === 'high', `${p.path}: first screenshot uses the prebuilt poster`);
+    assert.ok(thumbnails.length && thumbnails.every((img) => img.loading === 'lazy'), `${p.path}: remaining screenshots are lazy thumbnails`);
   }
 }
 

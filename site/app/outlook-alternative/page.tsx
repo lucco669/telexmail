@@ -27,7 +27,7 @@ const questions: Question[] = [
   },
   {
     q: 'Is the .ost file imported?',
-    a: 'No. An .ost is Outlook’s offline copy of mail that lives on a server. Telex downloads that mail from the server itself when you add the account, so nothing is copied twice.',
+    a: 'Telex imports PST archives. An OST is Outlook’s offline cache. Download server mail by adding a compatible IMAP account, or export the messages you want to keep from Outlook to a PST.',
   },
   {
     q: 'Is Telex made by Microsoft, or connected to telex machines?',
@@ -40,8 +40,8 @@ export default function OutlookPage() {
     <>
       <PageHeader
         page={pages.outlook}
-        title="Coming from Outlook."
-        lead="Telex is a fast, free email client for Windows and Linux. If you use classic Outlook with IMAP or POP3 mail, Telex finds it on your PC and brings your accounts, your .pst mail and your contacts along, without changing anything in Outlook."
+        title="An Outlook alternative for IMAP and PST archives."
+        lead="Telex can take over a password-based IMAP mailbox or open up years of mail stored in a PST archive. Keep Outlook for Microsoft 365 and Exchange mailboxes, shared calendars or work accounts that require Microsoft sign-in."
         extraLd={[faqLd(questions)]}
       >
         <Link href={pages.download.path} className="btn btn-primary">
@@ -54,8 +54,8 @@ export default function OutlookPage() {
 
       <GuideSection id="first" title="First, which account do you have?">
         <p>
-          Whether Telex can take over depends on how your mail reaches Outlook. This is the one limit to know before
-          you start:
+          In classic Outlook for Windows, open File › Account Settings and look at the account type. A PST file and a
+          live mailbox are two different things. You can import the archive and keep receiving mail in Outlook.
         </p>
         <Checks
           label="Accounts Telex can and can't use"
@@ -63,7 +63,7 @@ export default function OutlookPage() {
             {
               ok: true,
               title: 'IMAP accounts: your own domain, hosting, Gmail, iCloud, Yahoo and others',
-              text: 'Telex reads their servers from Outlook’s profile, you type the password once, and the mail is downloaded from the server again. Gmail, iCloud and Yahoo need an app password, and Telex says so.',
+              text: 'On Windows, Telex can read their server settings from classic Outlook’s profile. After you supply the password or app password, Telex downloads mail from the server.',
             },
             {
               ok: true,
@@ -88,29 +88,30 @@ export default function OutlookPage() {
         </p>
       </GuideSection>
 
-      <GuideSection id="move" title="Moving in, step by step" shot="local">
+      <GuideSection id="move" title="Import a PST archive and check the result" shot="local">
         <ol>
           <li>
-            <Link href={pages.download.path}>Install Telex</Link>. On the first start it looks for Outlook and
-            Thunderbird on your PC and offers to bring them in. Later, it is in Settings › Import and export.
+            Find the PST you already have, or use Outlook’s <a href="https://support.microsoft.com/en-us/outlook/export-emails-contacts-and-calendar-items-to-outlook-using-a-pst-file">PST export instructions</a>.
+            Check that Outlook has downloaded the older mail you care about before exporting a cached mailbox.
+            Keep the original file somewhere you can get back to it.
           </li>
           <li>
-            Tick what should come: the IMAP accounts from Outlook’s profiles, the folders of each .pst file (Trash and
-            Junk start unticked), and its Contacts folders.
+            In Telex, open Settings › Import and export. Select the detected PST or choose the file manually.
+            Pick one representative folder and any Contacts folders you want. Junk and Trash start unchecked.
           </li>
           <li>
-            Type each account’s password. Outlook keeps passwords where Telex can’t and shouldn’t read them; Telex logs
-            in once to check and saves the password in Windows Credential Manager.
+            Find the imported mail under Folders on this PC. Open an older message and an attachment and check a
+            contact you know. You can then import the remaining folders from the same file.
           </li>
           <li>
-            Telex downloads server mail from the server, newest first, and copies .pst mail into folders on your PC.
-            A 614 MB .pst with 1,903 messages took about seven seconds in testing.
+            For a compatible live inbox, add the IMAP account separately or choose it from the detected classic
+            Outlook profile. Enter the password and send a test message to check the outgoing server.
           </li>
         </ol>
         <p>
-          Nothing in Outlook changes, so you can keep both for a while. Moving in twice brings nothing twice: messages
-          already there are recognized by their Message-ID. A single message saved from Outlook as a{' '}
-          <code>.msg</code> file can be dropped on a folder too.
+          Telex reads the PST in place. It uses Message-ID to recognize mail it has already imported into the
+          destination. Keep the original PST and back up your new local folders using Settings › Backups.
+          A single message saved as <code>.msg</code> can also be dropped onto a folder.
         </p>
       </GuideSection>
 

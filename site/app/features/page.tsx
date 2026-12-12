@@ -60,6 +60,11 @@ export default async function FeaturesPage() {
                     );
                   })}
                 </ul>
+                {f.id === 'search' && (
+                  <Link className="more" href={pages.offlineSearch.path}>
+                    Offline search examples and archive setup
+                  </Link>
+                )}
               </div>
               <div className={s.shot}>
                 <WindowFrame title={screen.title}>

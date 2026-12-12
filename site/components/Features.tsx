@@ -13,8 +13,8 @@ export function Features() {
           </p>
           <h2 className="h2">Built like a tool.</h2>
           <p className="lead">
-            Everything in Telex is tuned for getting through a lot of mail quickly, without reaching for the mouse and
-            without anyone looking over your shoulder.
+            Reply from the message preview, search across accounts and keep the searches you repeat beside your folders.
+            The spam filter learns from the mail you keep and the mail you mark as spam.
           </p>
           <p className={s.links}>
             <Link className="more" href={pages.features.path}>
@@ -22,6 +22,9 @@ export function Features() {
             </Link>
             <Link className="more" href={pages.about.path}>
               Why it’s built this way
+            </Link>
+            <Link className="more" href={pages.offlineSearch.path}>
+              Search and archive mail offline
             </Link>
           </p>
         </header>

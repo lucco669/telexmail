@@ -1,5 +1,6 @@
 import { CtaBand } from '@/components/CtaBand';
 import { PageHeader } from '@/components/PageHeader';
+import { PageLink as Link } from '@/components/PageNavigation';
 import { faqGroups } from '@/lib/content';
 import { pages } from '@/lib/pages';
 import { faqLd, pageMetadata } from '@/lib/seo';
@@ -38,6 +39,11 @@ export default function FaqPage() {
                   <p className={s.a}>{item.a}</p>
                 </details>
               ))}
+              {g.items.some((item) => item.id === 'saved-searches') && (
+                <p>
+                  <Link className="more" href={pages.offlineSearch.path}>Offline search examples and archive setup</Link>
+                </p>
+              )}
             </section>
           ))}
         </div>

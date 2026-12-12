@@ -42,8 +42,8 @@ export default async function LinuxPage() {
     <>
       <PageHeader
         page={pages.linux}
-        title="A fast email client for Linux."
-        lead="Telex is a desktop email client for Linux that is dense, keyboard-first and local: mail stored in full on your disk, offline search, rules you can preview and a spam filter that learns on your PC. An AppImage that updates itself, or a .deb for Ubuntu and Debian."
+        title="A free desktop email client for Linux."
+        lead="Telex runs on 64-bit Intel and AMD PCs. Choose the Ubuntu and Debian package or an AppImage. Connect an IMAP or POP3 account, then search downloaded mail offline and sort it with rules you can preview."
         extraLd={[faqLd(questions)]}
       >
         <Link href={`${pages.download.path}#linux`} className="btn btn-primary">
@@ -55,12 +55,11 @@ export default async function LinuxPage() {
         </Link>
       </PageHeader>
 
-      <GuideSection id="native" title="Native, small, and not Electron" shot="appearance">
+      <GuideSection id="native" title="How Telex fits the Linux desktop" shot="appearance">
         <p>
           Telex’s mail engine is written in Rust, and its window uses WebKitGTK, the web engine GNOME’s own apps use.
-          No browser is bundled, so the download is small
-          {release?.deb ? <> (the .deb of version {release.version} is {megabytes(release.deb.size)})</> : null} and the
-          app starts quickly, even with a large mail base.
+          Telex uses the system webview.{' '}
+          {release?.deb && <>The .deb download for version {release.version} is {megabytes(release.deb.size)}.</>}
         </p>
         <p>
           It fits in with the desktop: passwords in GNOME Keyring or KWallet, an AppIndicator tray icon with the
@@ -113,30 +112,44 @@ export default async function LinuxPage() {
         />
       </GuideSection>
 
-      <GuideSection id="install" title="Install it">
-        <h3>AppImage</h3>
-        <p>One file, for most 64-bit distributions. Make it runnable and start it:</p>
-        <pre>
-          <code>chmod +x Telex_*_amd64.AppImage{'\n'}./Telex_*_amd64.AppImage</code>
-        </pre>
-        <h3>.deb package</h3>
-        <p>For Debian, Ubuntu, Linux Mint and their relatives:</p>
-        <pre>
-          <code>sudo apt install ./Telex_*_amd64.deb</code>
-        </pre>
+      <GuideSection id="install" title="Choose the AppImage or .deb">
         <p>
-          Both need Ubuntu 22.04 or newer (or a system of the same age) and a keyring. The{' '}
-          <Link href={`${pages.download.path}#linux`}>download page</Link> has the files of the current version and
-          how to check them with <code>sha256sum</code> or the GitHub CLI. To remove Telex, delete the AppImage or run{' '}
-          <code>sudo apt remove telex</code>; your mail stays in <code>~/.local/share/app.telexmail.desktop</code>{' '}
-          until you delete it.
+          On Ubuntu 22.04 or newer, or a compatible Debian or Mint release, choose the <code>.deb</code> if you
+          want to install through APT and get updates by installing the next package. Use the AppImage on a compatible
+          distribution when you prefer one executable file and opt-in updates. Keep the AppImage in a location your
+          user can write to so it can replace itself during an update.
+        </p>
+        <p>
+          The <Link href={`${pages.download.path}#linux`}>Linux downloads</Link> have commands with the current
+          filenames. If the AppImage reports a FUSE error, check the{' '}
+          <a href="https://docs.appimage.org/user-guide/troubleshooting/fuse.html">AppImage FUSE guide</a>{' '}
+          for your distribution or use the .deb on a Debian-based system.
+        </p>
+        <p>
+          Before you add mail, make sure your desktop’s Secret Service keyring is running and unlocked. Telex uses
+          it to save your account password. Removing the package or AppImage leaves the mail database under{' '}
+          <code>~/.local/share/app.telexmail.desktop</code> with the default XDG paths.
         </p>
       </GuideSection>
 
-      <GuideSection id="keys" title="A mail client for the keyboard" shot="thread">
+      <GuideSection id="import" title="Bring an archive over before switching">
         <p>
-          Linux users often reach for a terminal client because graphical ones are slow to drive. Telex keeps the
-          window but gives every common action one key: R reply, Shift+R reply all, F flag, U read or unread, Del to
+          For mail that still lives on an IMAP server, add the account and let Telex download it. For mail that
+          exists only in another client, make a copy of the archive first. Telex reads Maildir, MH, mbox and
+          individual <code>.eml</code> files into local folders. Thunderbird profiles have a{' '}
+          <Link href={pages.thunderbird.path}>separate import path</Link>.
+        </p>
+        <p>
+          Open the imported folders and check a few old messages and attachments. Use the{' '}
+          <Link href={pages.offlineSearch.path}>offline search guide</Link> to make sure your archive is included
+          when you search across all mail. Back it up from Settings › Backups if the local copy is the one you’ll keep.
+        </p>
+      </GuideSection>
+
+      <GuideSection id="keys" title="A desktop app you can drive from the keyboard" shot="thread">
+        <p>
+          Telex has a graphical inbox and single-key actions for reading and filing mail. R replies, Shift+R replies
+          to all, F flags, U marks as read or unread, Del moves to
           Trash, M to move, G to go to a folder, T for the whole conversation, / to search with operators such as{' '}
           <code>from:</code>, <code>is:unread</code> and <code>has:file</code>, and Z to undo.
         </p>

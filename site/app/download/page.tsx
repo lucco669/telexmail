@@ -33,14 +33,14 @@ export default async function DownloadPage() {
           latest ? (
             <>
               Version {latest.version}
-              {latest.date ? `, released ${dateFmt.format(new Date(latest.date))}` : ''}. Free, and a preview: Telex is at
-              0.x, gets new versions often and updates itself.{' '}
+              {latest.date ? `, released ${dateFmt.format(new Date(latest.date))}` : ''}. Free preview for
+              64-bit Intel and AMD PCs. Choose the Windows installer, Linux AppImage or .deb below.{' '}
               <Link className={s.leadLink} href={`${pages.changelog.path}#${versionAnchor(latest.version)}`}>
                 What’s new in {latest.version}
               </Link>
             </>
           ) : unknown ? (
-            'Free, and a preview: Telex is at 0.x, gets new versions often and updates itself. Every release is on GitHub.'
+            'Free preview for 64-bit Intel and AMD PCs. Every release is on GitHub.'
           ) : (
             'The first preview build is being finished. The installer will appear right here: this page checks for new releases every hour.'
           )
@@ -68,7 +68,7 @@ export default async function DownloadPage() {
       <div className={`container ${s.layout}`}>
         <section aria-labelledby="install">
           <h2 id="install" className={s.h2}>
-            Install on Windows in four steps
+            Install on Windows
           </h2>
           <ol className={s.steps}>
             <li>
@@ -79,10 +79,11 @@ export default async function DownloadPage() {
               </p>
             </li>
             <li>
-              <h3>Run it</h3>
+              <h3>Check the file and run the installer</h3>
               <p>
-                The installer isn’t code-signed yet, so Windows SmartScreen may say it doesn’t recognize it. Choose{' '}
-                <b>More info</b>, then <b>Run anyway</b>. On Windows 10 without WebView2, the installer fetches it.
+                SmartScreen may flag the unsigned installer.{' '}
+                {latest?.sums && <>Follow the <a href="#verify">verification steps below</a> before you run it. </>}
+                Follow your organization’s policy on managed PCs. On Windows 10 without WebView2, the installer fetches it.
               </p>
             </li>
             <li>
@@ -95,16 +96,16 @@ export default async function DownloadPage() {
               <p>
                 Moving from <Link href={pages.thunderbird.path}>Thunderbird</Link> or{' '}
                 <Link href={pages.outlook.path}>Outlook</Link>? Use the import offered during setup, or{' '}
-                <b>Settings › Import and export</b>, to bring accounts, identities, supported filters and local mail,
-                including <code>.pst</code> files. Passwords are entered again.
+                <b>Settings › Import and export</b>. The two guides show which accounts and settings come over and
+                where to find imported mail. Enter account passwords again during setup.
               </p>
             </li>
             <li>
               <h3>Let the first sync run</h3>
               <p>
-                Telex downloads the newest 300 messages of each folder into its local mail base, then checks for new
-                mail every 10 minutes. New Inbox mail shows the moment it arrives, and older mail comes down when you
-                ask for it.
+                For IMAP, Telex starts with the latest 300 messages in each folder. Open a folder and use the status bar
+                to fetch older messages while you’re online. New Inbox mail can arrive between regular checks on servers
+                that support IMAP IDLE.
               </p>
             </li>
           </ol>
@@ -139,7 +140,7 @@ export default async function DownloadPage() {
             <h3>Save a useful search</h3>
             <p className={s.p}>Press /, type <code>has:file is:unread</code>, choose the folder or all mail, and click Save search.
               Your named query appears beside your folders.</p>
-            <Link className="more" href={`${pages.features.path}#saved-searches`}>Saved searches</Link>
+            <Link className="more" href={pages.offlineSearch.path}>Search and archive mail offline</Link>
           </div>
           <div className={s.group}>
             <h3>Preview before sorting</h3>
@@ -211,11 +212,9 @@ export default async function DownloadPage() {
             Check your download
           </h2>
           <p className={s.p}>
-            The Windows installer isn’t code-signed yet, so Windows can’t name its publisher. You can still check
-            that a file is the one GitHub built from Telex’s code. Every release lists the SHA-256 of each of its
-            files in <a href={latest.sums.url}>SHA256SUMS</a>, and GitHub keeps a signed record (an attestation)
-            that Telex’s release workflow published each file. Updates need no checking: Telex verifies their
-            signature itself.
+            Each release lists the installers’ SHA-256 hashes in <a href={latest.sums.url}>SHA256SUMS</a>. Compare the
+            hash to check that your file matches the release. Verify the GitHub build attestation to check where the
+            file came from. Telex checks the updater signature when installing an in-app update.
           </p>
           <div className={s.linuxGrid}>
             <div className={s.pkg}>

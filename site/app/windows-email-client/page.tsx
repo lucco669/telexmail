@@ -21,11 +21,11 @@ const questions: Question[] = [
   },
   {
     q: 'Why does SmartScreen warn about the installer?',
-    a: 'The installer is not code-signed yet, so SmartScreen does not know it. Choose More info, then Run anyway. You can check the file against the SHA-256 sums published with each release before you run it. Signing is on the roadmap.',
+    a: 'Windows cannot identify the publisher of the unsigned installer. Get the file from the official release, compare its SHA-256 with the published checksum and verify the GitHub build attestation if you need to establish who built it. On a managed PC, follow your organization’s installation policy.',
   },
   {
     q: 'Does it work with Gmail and Outlook.com on Windows?',
-    a: 'Gmail and Google Workspace work with an app password. Outlook.com, Hotmail and Microsoft 365 do not work yet: Microsoft lets other mail apps in only with Microsoft sign-in (OAuth2), which is the next step on the roadmap. Any provider with IMAP or POP3 and SMTP works today.',
+    a: 'Gmail and Google Workspace work when the account allows app passwords. Outlook.com, Hotmail and Microsoft 365 require Microsoft sign-in, which is on the roadmap. For other providers, check that they allow password or app-password access to IMAP or POP3 and SMTP.',
   },
   {
     q: 'Where does Telex keep my mail on Windows?',
@@ -45,8 +45,8 @@ export default async function WindowsPage() {
     <>
       <PageHeader
         page={pages.windows}
-        title="A fast email client for Windows."
-        lead="Telex is a free desktop email client for Windows 10 and 11, built for people who get a lot of mail: dense lists, a key for every action, rules you can preview, and your mail stored on your own disk so search works offline."
+        title="Free email client for Windows 10 and 11."
+        lead="Use Telex with a personal or hosted IMAP or POP3 mailbox on a 64-bit PC. It keeps downloaded mail searchable offline and puts reply, move and flag within a keystroke. Check how your provider signs in before you install."
         extraLd={[faqLd(questions)]}
       >
         <Link href={pages.download.path} className="btn btn-primary">
@@ -57,7 +57,7 @@ export default async function WindowsPage() {
         </Link>
       </PageHeader>
 
-      <GuideSection id="why" title="Made for Windows, not wrapped for it" shot="preview-actions">
+      <GuideSection id="why" title="What Telex uses on Windows" shot="preview-actions">
         <p>
           Telex is written in Rust and draws its window with WebView2, the browser engine Windows already ships. There
           is no Electron and no bundled browser, so the installer stays small
@@ -78,6 +78,25 @@ export default async function WindowsPage() {
         </p>
       </GuideSection>
 
+      <GuideSection id="account-fit" title="Will it work with my account?">
+        <p>
+          If you read the same inbox on a phone or in webmail, choose IMAP. Telex downloads a searchable copy
+          and syncs actions like reading and moving messages with the server. If you already use POP3, check
+          how long your current client leaves messages on the server before adding the account to a second app.
+        </p>
+        <p>
+          For Gmail, check that your Google account offers <a href="https://support.google.com/accounts/answer/185833">app passwords</a>.
+          Turn on 2-Step Verification and enter the generated app password in Telex. Some work or school accounts
+          block those passwords, and Google’s Advanced Protection disables them. If work mail requires Microsoft
+          sign-in, keep your current client for that account.
+        </p>
+        <p>
+          Start with one inbox. Send a test message, check where it lands in Sent and try finding it offline.
+          The <Link href={pages.offlineSearch.path}>offline search guide</Link> shows how to fetch older mail
+          before you take the PC away from the network.
+        </p>
+      </GuideSection>
+
       <GuideSection id="mail" title="What it does with your mail">
         <Checks
           label="What Telex does on Windows"
@@ -85,7 +104,7 @@ export default async function WindowsPage() {
             {
               ok: true,
               title: 'IMAP and POP3 accounts, several in one window',
-              text: 'Two-way IMAP sync with new mail through IDLE within seconds, or POP3 into folders on your PC. Telex finds the servers from your address and logs in before it saves anything.',
+              text: 'Two-way IMAP sync, with near-immediate Inbox arrivals on servers that support IDLE. POP3 downloads into folders on this PC. Telex tries to find your server settings and tests the login before saving the account.',
             },
             {
               ok: true,
@@ -143,26 +162,29 @@ export default async function WindowsPage() {
         </p>
       </GuideSection>
 
-      <GuideSection id="install" title="Install it in a minute">
+      <GuideSection id="install" title="Install and connect your first mailbox">
         <ol>
           <li>
-            <Link href={pages.download.path}>Download the installer</Link> for Windows 10 or 11 (64-bit). There is an
-            .exe and an .msi; either works.
+            <Link href={pages.download.path}>Download the EXE installer</Link> for a 64-bit Intel or AMD PC.
+            Choose the MSI if that is what your deployment tools use.
           </li>
-          <li>If SmartScreen warns, choose More info, then Run anyway. The installer isn’t code-signed yet.</li>
+          <li>
+            The installer is unsigned. Use the <Link href={`${pages.download.path}#verify`}>release verification steps</Link>{' '}
+            before running it, and follow your IT policy on managed machines.
+          </li>
           <li>
             Enter your name, address and password. Telex finds the IMAP and SMTP servers itself and tells you when a
             provider such as Gmail wants an app password.
           </li>
           <li>
-            Coming from another program? Telex finds <Link href={pages.thunderbird.path}>Thunderbird</Link> and{' '}
-            <Link href={pages.outlook.path}>Outlook</Link> on your PC and brings accounts, local mail, filters and
-            contacts along.
+            To bring old mail along, follow the <Link href={pages.thunderbird.path}>Thunderbird import guide</Link> or
+            the <Link href={pages.outlook.path}>classic Outlook and PST guide</Link>. Each shows which settings and
+            data Telex can copy.
           </li>
         </ol>
         <p>
-          Telex updates itself after asking once, and nothing is sent anywhere without a yes: see{' '}
-          <Link href={pages.privacy.path}>what the app and website store and send</Link>.
+          Telex asks whether to check for updates. The <Link href={pages.privacy.path}>privacy page</Link> explains
+          those checks and the connections Telex makes to your mail provider.
         </p>
       </GuideSection>
 

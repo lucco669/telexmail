@@ -18,7 +18,7 @@ const V0924 = '0.9.24';
 export const features = [
   {
     title: 'Dense by default',
-    text: 'Twenty-pixel rows and a condensed face: a screen holds thirty messages, not twelve. Want more air? Switch to Comfortable.',
+    text: 'Twenty-pixel rows and a condensed font put more of the inbox on screen. Switch to Comfortable for more space between messages.',
   },
   {
     title: 'One key per action',
@@ -26,7 +26,7 @@ export const features = [
   },
   {
     title: 'Your mail, on your disk',
-    text: 'Messages are kept whole, attachments too. Search offline across your accounts, and keep useful queries as saved searches in the folder list.',
+    text: 'Downloaded messages and attachments stay on your PC. Search across accounts without a connection, and save useful queries in the folder list.',
   },
   {
     title: 'Rules you can preview',
@@ -50,7 +50,7 @@ export const features = [
   },
   {
     title: 'Fluent in Polish',
-    text: 'The whole interface in Polish or English. Windows-1250 mail decodes correctly, search ignores diacritics, replies quote “Dnia … napisał(a):”.',
+    text: 'The interface is available in nine languages. Old Windows-1250 mail remains readable, and “krakow” finds “Kraków” in search.',
   },
 ];
 
@@ -1656,7 +1656,7 @@ export const faqGroups: { title: string; items: Question[] }[] = [
       },
       {
         q: 'Can I bring my mail from Thunderbird or Outlook?',
-        a: 'From version 0.9, yes. Settings › Import and export finds Thunderbird (and Betterbird, SeaMonkey, Postbox) and Outlook on your PC, and the add-account window offers it too. Accounts come with their servers, identities and signatures, and you type each password once; mail on your servers is downloaded from them. Mail kept only on your PC (Thunderbird’s Local Folders, Outlook’s .pst files) comes into folders on this PC, and Thunderbird’s filters become rules where Telex can do the same. Before 0.9, mbox and .eml files could be brought in by hand.',
+        a: 'Open Settings › Import and export. Thunderbird profiles can provide Local Folders, address books, account settings and supported filters. From classic Outlook, Telex reads PST mail and contacts and can detect compatible IMAP account settings on Windows. Enter passwords again. Mail from a connected IMAP account downloads from the server.',
       },
       {
         id: 'setup',
@@ -1681,7 +1681,7 @@ export const faqGroups: { title: string; items: Question[] }[] = [
       },
       {
         q: 'Does Telex download all my old mail?',
-        a: 'The first sync takes the newest 300 messages of each folder, so you can start at once. From version 0.5 the status bar says how many older ones are still on the server, and downloads them when you ask, newest first.',
+        a: 'The first IMAP sync downloads the latest 300 messages per folder. To fetch earlier messages, select their folder, clear the search and use Download in the status bar. Offline search covers mail that has already downloaded.',
       },
       {
         id: 'gmail',
