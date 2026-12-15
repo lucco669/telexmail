@@ -323,11 +323,13 @@ if (!only.length || only.includes('og') || ogTargets.length) {
     if (p.path === '/performance') {
       // A data card shares the measured figures without presenting a demo mailbox as a benchmark.
       const result = JSON.parse(readFileSync(join(here, '../public/benchmarks/windows-100k.json'), 'utf8'));
-      const search = Math.max(...Object.entries(result.metrics).filter(([name]) => name.startsWith('search:')).map(([, metric]) => metric.median));
+      const ram = Math.round(result.resources.privateRamMiB.median);
+      const warmStartup = (result.warmStartupMs.median / 1000).toFixed(2);
+      const search = Math.round(Math.max(...Object.entries(result.metrics).filter(([name]) => name.startsWith('search:')).map(([, metric]) => metric.median)));
       const facts = [
-        [64, `${Math.round(result.resources.privateRamMiB.median)} MiB`, 'Whole-app idle RAM', 'Private RAM · all processes'],
-        [460, `${(result.warmStartupMs.median / 1000).toFixed(2)} s`, 'Inbox ready', 'Median repeat launch'],
-        [856, `${Math.round(search)} ms`, 'Full-text search', 'Slowest median of 3 queries'],
+        [64, `${ram} MiB`, 'Whole-app idle RAM', 'Private RAM · all processes'],
+        [460, `${warmStartup} s`, 'Inbox ready', 'Median repeat launch'],
+        [856, `${search} ms`, 'Full-text search', 'Slowest median of 3 queries'],
       ];
       const date = new Intl.DateTimeFormat('en-GB', {day:'numeric', month:'long', year:'numeric', timeZone:'Europe/Warsaw'}).format(new Date(result.measuredAt));
       const mark = readFileSync(join(repo, 'brand/telex-mark.svg'), 'utf8').replace('<svg ', '<svg x="64" y="40" width="44" height="44" ');
@@ -348,7 +350,7 @@ if (!only.length || only.includes('og') || ogTargets.length) {
       </svg>`);
       await sharp(card).png().toFile(join(dir, 'opengraph-image.png'));
       writeFileSync(join(dir, 'opengraph-image.alt.txt'),
-        `Telex benchmark with 100,000 messages on one Windows PC. ${facts.map(([, value, label, note]) => `${label}: ${value} (${note.toLowerCase()}).`).join(' ')}`);
+        `Telex ${result.version} benchmark on one Windows PC with 100,000 messages, measured ${date}. The app used ${ram} MiB of private RAM while idle. The inbox was ready in a median of ${warmStartup} seconds on repeat launches. The slowest of three median search times was ${search} milliseconds.`);
       console.log('app/performance/opengraph-image.png');
       continue;
     }
@@ -369,7 +371,7 @@ if (!only.length || only.includes('og') || ogTargets.length) {
       await sharp({ create: { width: 1200, height: 630, channels: 3, background: '#f3f5f8' } })
         .composite([{ input: art, left: 540, top: 0 }, { input: panel, left: 0, top: 0 }])
         .png().toFile(join(dir, 'opengraph-image.png'));
-      writeFileSync(join(dir, 'opengraph-image.alt.txt'), `Telex – ${p.ogTitle} ${teleprinterAlt}`);
+      writeFileSync(join(dir, 'opengraph-image.alt.txt'), `Telex – ${p.ogTitle} ${p.ogAlt ?? teleprinterAlt}`);
       console.log(`app${p.path}/opengraph-image.png`);
       continue;
     }

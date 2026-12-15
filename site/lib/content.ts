@@ -662,7 +662,7 @@ export const keyboardTips: Tip[] = [
 // Alt text describes what both variants show. Captions can also explain how the feature works.
 export type Screen = { id: string; label: string; title: string; alt: string; caption: string; since?: string };
 
-export const teleprinterAlt = 'Illustration of a mechanical teleprinter with black keys, a roll of paper and a strip of punched paper tape.';
+export const teleprinterAlt = 'A gray mechanical teleprinter with black keys and a paper roll. Punched tape feeds out of its left side and curls across the table.';
 
 export const hero: Screen = {
   id: 'inbox',
@@ -680,7 +680,7 @@ export const screens: Screen[] = [
   },
   {
     id: 'fresh-mail', label: 'Today’s unread arrivals', title: 'Inbox · sam@lindenstudio.com – Telex',
-    alt: 'The inbox with unread messages in bold and fresh-mail markers beside the studio account and its Inbox.',
+    alt: 'Unread messages in bold, with dots beside both account names and their Inbox labels, and highlighted unread counts.',
     caption: 'A dot and a highlighted folder count show unread mail that arrived today. The number still includes all unread mail; older messages you left unread keep their quiet count.', since: V0923,
   },
   {
@@ -700,7 +700,7 @@ export const screens: Screen[] = [
   },
   {
     id: 'quotes', label: 'Quoted mail', title: 'Inbox · sam@lindenstudio.com – Telex',
-    alt: 'An email with an indented quote headed by the original sender and date, plus a link to show 17 more lines.',
+    alt: 'Ewa Nowak’s reply with an excerpt of Sam Carter’s earlier message indented beside a vertical bar and a link labeled Show 17 more lines.',
     caption: 'Quoted mail as blocks: who wrote each part on top, a bar for each level, in the normal text color. Long quotes fold to their first lines; Q opens them all.', since: V0910,
   },
   {
@@ -720,12 +720,12 @@ export const screens: Screen[] = [
   },
   {
     id: 'rule-preview', label: 'Rule preview', title: 'Inbox · sam@lindenstudio.com – Telex',
-    alt: 'A rule to copy mail with PDF attachments to Clients, with a preview listing three matching messages.',
+    alt: 'A rule to copy mail with PDF attachments to Clients. The preview lists the 3 matching messages out of 14.',
     caption: 'Preview an attachment rule against the current list: total matches, sample messages and each condition’s result. Previewing changes and sends nothing.', since: V095,
   },
   {
     id: 'links', label: 'Link inspection', title: 'Spam · sam@lindenstudio.com – Telex',
-    alt: 'An email posing as a subscription notice, with a high scam-risk warning and a link that leads to billing.example.',
+    alt: 'A subscription notice in Spam with a high scam-risk warning. The link inspector shows the payment link’s real destination, billing.example.',
     caption: 'A link’s real destination in one line at the foot of the message, under the local scam-risk reasons, in Spam. Opening links stays blocked; the advisory score is not a probability.', since: V095,
   },
   {
@@ -749,7 +749,7 @@ export const screens: Screen[] = [
     id: 'menu',
     label: 'Message menu',
     title: 'Inbox · sam@lindenstudio.com – Telex',
-    alt: 'The right-click menu on an inbox message, with actions such as Mark as read, Reply and Move to folder.',
+    alt: 'The right-click menu on an inbox message, with Mark as read, Reply and Move to actions and their keyboard shortcuts.',
     caption: 'Right-click a message for everything you can do with it, each with its key. The dot and the flag at the start of a row switch read and flag with a click.',
     since: '0.7.1',
   },
@@ -893,7 +893,7 @@ export const screens: Screen[] = [
     id: 'settings',
     label: 'Themes',
     title: 'Inbox · sam@lindenstudio.com – Telex',
-    alt: 'Appearance settings with theme preview cards, including Light, Dark, Paper, Sepia and Heather.',
+    alt: 'Appearance settings with colored theme previews, including Light, Dark, Paper and Sepia.',
     caption: 'Settings: fourteen themes, each card drawn in its own colors. Every one meets WCAG 2.2 AA contrast.',
   },
   {
@@ -915,7 +915,7 @@ export const screens: Screen[] = [
     id: 'usage',
     label: 'Usage',
     title: 'Inbox · sam@lindenstudio.com – Telex',
-    alt: 'The Usage panel with account storage totals, a local storage breakdown and a 30-day mail activity chart.',
+    alt: 'Usage settings showing storage by account and folder, plus a 30-day activity chart with 146 received, 16 sent and 12 in Spam.',
     caption: 'Settings › Usage: every account on one line, then the one you pick: what takes the space on this PC, 30 days of mail in and out, who sends the most.',
   },
   {

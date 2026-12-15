@@ -150,6 +150,7 @@ export const pages = {
     ogTitle: 'Before the inbox, there was telex.',
     ogScreen: 'inbox',
     ogImage: '/history/teleprinter.webp',
+    ogAlt: 'An illustrated mechanical teleprinter with black keys, a paper roll and punched tape feeding out of its left side.',
   },
   security: {
     path: '/security',

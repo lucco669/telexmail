@@ -92,6 +92,12 @@ for (const p of Object.values(pages)) {
       if (['/screens/', '/history/', '/posters/'].some((prefix) => path?.startsWith(prefix))) images.add(path);
     }
   }
+  if (p === pages.home) {
+    const heroLink = [...html.matchAll(/<a\b[^>]*>/g)].map(([tag]) => attributes(tag))
+      .find((attr) => attr['aria-labelledby'] === 'hero-demo-action');
+    assert.equal(heroLink?.['aria-describedby'], 'hero-demo-shot', 'home: demo link exposes the inbox description');
+    assert.match(html, /<img\b[^>]*\bid="hero-demo-shot"/, 'home: the description points to the poster image');
+  }
   if (p.path === '/screenshots') {
     const dialog = html.match(/<dialog\b[^>]*>(.*?)<\/dialog>/s);
     assert.ok(dialog && !/<img\b/.test(dialog[1]), `${p.path}: full-size image waits for the viewer to open`);
@@ -99,6 +105,11 @@ for (const p of Object.values(pages)) {
     const [first, ...thumbnails] = galleryImages;
     assert.ok(first?.src?.startsWith('/posters/') && first.loading === 'eager' && first.fetchPriority === 'high', `${p.path}: first screenshot uses the prebuilt poster`);
     assert.ok(thumbnails.length && thumbnails.every((img) => img.loading === 'lazy'), `${p.path}: remaining screenshots are lazy thumbnails`);
+    const galleryButtons = [...html.matchAll(/<button\b[^>]*>/g)].map(([tag]) => attributes(tag))
+      .filter((attr) => /^Open .+ screenshot full size$/.test(attr['aria-label'] ?? ''));
+    const shotIds = new Set(galleryImages.map((img) => img.id));
+    assert.ok(shotIds.size === galleryImages.length && !shotIds.has(undefined), `${p.path}: each thumbnail has a unique ID`);
+    assert.deepEqual(galleryButtons.map((button) => button['aria-describedby']), galleryImages.map((img) => img.id), `${p.path}: each gallery button exposes its thumbnail description`);
   }
 }
 

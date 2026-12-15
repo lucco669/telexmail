@@ -1,1 +1,1 @@
-Telex – Readable in every theme. Appearance settings with theme preview cards, including Light, Dark, Paper, Sepia and Heather.
+Telex – Readable in every theme. Appearance settings with colored theme previews, including Light, Dark, Paper and Sepia.

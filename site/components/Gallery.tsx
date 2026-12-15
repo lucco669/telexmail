@@ -46,9 +46,15 @@ export function Gallery({ items }: { items: Screen[] }) {
       <ul className={s.grid}>
         {items.map((sc, i) => (
           <li key={sc.id}>
-            <button type="button" className={s.card} onClick={() => show(i)} aria-label={`Open ${sc.label} screenshot full size`}>
+            <button
+              type="button"
+              className={s.card}
+              onClick={() => show(i)}
+              aria-label={`Open ${sc.label} screenshot full size`}
+              aria-describedby={`shot-${sc.id}`}
+            >
               <WindowFrame title={sc.title} theme={choice}>
-                <Shot screen={sc} theme={choice} sizes={THUMB_SIZES} thumbnail poster={i === 0} eager={i === 0} />
+                <Shot screen={sc} imageId={`shot-${sc.id}`} theme={choice} sizes={THUMB_SIZES} thumbnail poster={i === 0} eager={i === 0} />
               </WindowFrame>
             </button>
             <h2 className={s.label}>{sc.label}</h2>

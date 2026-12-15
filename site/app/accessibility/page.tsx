@@ -12,21 +12,63 @@ import s from './page.module.css';
 
 export const metadata = pageMetadata(pages.accessibility);
 
-const about: Record<string, { name: string; note: string }> = {
-  light: { name: 'Light', note: 'The default when Windows is light. Cool greys, a blue accent.' },
-  dark: { name: 'Dark', note: 'The default when Windows is dark. Soft on the eyes at night.' },
-  paper: { name: 'Paper', note: 'Teleprinter paper and petrol ink, with a brick-red flag. Selected rows look highlighted.' },
-  sepia: { name: 'Sepia', note: 'Warm paper tones with brown ink.' },
-  heather: { name: 'Heather', note: 'Lavender greys, a violet accent and a raspberry flag.' },
-  'solar-light': { name: 'Solar light', note: 'A light palette with warm surfaces and restrained accents.' },
-  classic: { name: 'Classic', note: 'A familiar grey interface with a blue selection.' },
-  fjord: { name: 'Fjord', note: 'A deep blue-slate night with frost-cyan accents and an amber flag.' },
-  'solar-dark': { name: 'Solar dark', note: 'A dark palette with blue-green surfaces.' },
-  graphite: { name: 'Graphite', note: 'Neutral dark greys for a quiet workspace.' },
-  phosphor: { name: 'Phosphor', note: 'A green phosphor terminal screen, with an amber flag.' },
-  oled: { name: 'OLED', note: 'Black surfaces with bright text and accents.' },
-  'contrast-light': { name: 'High contrast light', note: 'Black on white. Every text at 7:1 or more, borders you can’t miss.' },
-  'contrast-dark': { name: 'High contrast dark', note: 'White on black. Every text at 7:1 or more, borders you can’t miss.' },
+const about: Record<string, { name: string; note: string; alt: string }> = {
+  light: {
+    name: 'Light', note: 'The default when Windows is light. Cool greys, a blue accent.',
+    alt: 'Inbox with a white reading pane, a pale gray sidebar and a deep blue selected row.',
+  },
+  dark: {
+    name: 'Dark', note: 'The default when Windows is dark. Soft on the eyes at night.',
+    alt: 'Inbox with charcoal panels, light text and a pale blue selected row.',
+  },
+  paper: {
+    name: 'Paper', note: 'Teleprinter paper and petrol ink, with a brick-red flag. Selected rows look highlighted.',
+    alt: 'Inbox with an ivory reading pane, a beige sidebar and a deep blue-green selected row.',
+  },
+  sepia: {
+    name: 'Sepia', note: 'Warm paper tones with brown ink.',
+    alt: 'Inbox with a cream reading pane, brown text and a dark brown selected row.',
+  },
+  heather: {
+    name: 'Heather', note: 'Lavender greys, a violet accent and a raspberry flag.',
+    alt: 'Inbox with a lavender sidebar and message header, a violet selected row and a raspberry flag on the open message.',
+  },
+  'solar-light': {
+    name: 'Solar light', note: 'A light palette with warm surfaces and restrained accents.',
+    alt: 'Inbox with a warm cream reading pane, a beige sidebar and a dark blue selected row.',
+  },
+  classic: {
+    name: 'Classic', note: 'A familiar grey interface with a blue selection.',
+    alt: 'Inbox with a warm gray toolbar and sidebar, a white reading pane and a deep blue selected row.',
+  },
+  fjord: {
+    name: 'Fjord', note: 'A deep blue-slate night with frost-cyan accents and an amber flag.',
+    alt: 'Inbox with dark blue panels, a cyan selected row and an amber flag on the open message.',
+  },
+  'solar-dark': {
+    name: 'Solar dark', note: 'A dark palette with blue-green surfaces.',
+    alt: 'Inbox with deep teal panels, cool gray text and a pale blue selected row.',
+  },
+  graphite: {
+    name: 'Graphite', note: 'Neutral dark greys for a quiet workspace.',
+    alt: 'Inbox with charcoal panels and amber accents on the selected row and unread counts.',
+  },
+  phosphor: {
+    name: 'Phosphor', note: 'A green phosphor terminal screen, with an amber flag.',
+    alt: 'Inbox with near-black panels, green text and a bright green selected row.',
+  },
+  oled: {
+    name: 'OLED', note: 'Black surfaces with bright text and accents.',
+    alt: 'Inbox with black panels, light text and a bright blue selected row.',
+  },
+  'contrast-light': {
+    name: 'High contrast light', note: 'Black on white. Every text at 7:1 or more, borders you can’t miss.',
+    alt: 'Inbox with dark text and visible borders on white, with a dark blue selected row.',
+  },
+  'contrast-dark': {
+    name: 'High contrast dark', note: 'White on black. Every text at 7:1 or more, borders you can’t miss.',
+    alt: 'Inbox with bright text and visible borders on black, with a pale blue selected row.',
+  },
 };
 const swatches = ['surface', 'panel', 'chrome', 'fg', 'muted', 'accent', 'sel', 'flag'];
 const ratio = (r: number) => `${r.toFixed(2)}:1`;
@@ -138,7 +180,7 @@ export default function AccessibilityPage() {
             <li key={t.id} className={s.card}>
               <Image
                 src={`/screens/theme-${t.id}.webp`}
-                alt={`Telex’s ${about[t.id]?.name ?? t.id} theme applied to the inbox, with the selected email open below the message list.`}
+                alt={about[t.id]?.alt ?? `The Telex inbox in the ${t.id} theme.`}
                 width={1280}
                 height={800}
                 sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1100px) 50vw, 380px"

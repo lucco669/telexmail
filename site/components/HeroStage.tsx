@@ -32,20 +32,22 @@ export function HeroStage({ demoPath }: { demoPath: string }) {
       <Link
         href={demoPath}
         className={s.poster}
+        aria-labelledby="hero-demo-action"
+        aria-describedby="hero-demo-shot"
         onClick={(e) => {
           if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0 || !window.matchMedia(WIDE).matches) return;
           e.preventDefault();
           setLive(true);
         }}
       >
-        <Shot screen={hero} eager poster />
+        <Shot screen={hero} imageId="hero-demo-shot" eager poster />
         <span className={s.cta}>
           <span className={s.play} aria-hidden="true">
             <svg viewBox="0 0 16 16">
               <path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5z" />
             </svg>
           </span>
-          <span className={s.words}>
+          <span className={s.words} id="hero-demo-action">
             <b className={s.wide}>Run it live, right here</b>
             <b className={s.narrow}>Try the live demo</b>
             <span>The real interface · nothing to install</span>

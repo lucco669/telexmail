@@ -22,6 +22,7 @@ const THUMB_WIDTHS = new Set(['640w', '1080w', '1920w']);
  */
 export function Shot({
   screen,
+  imageId,
   theme = 'site',
   eager = false,
   poster = false,
@@ -29,6 +30,7 @@ export function Shot({
   sizes = DEFAULT_SIZES,
 }: {
   screen: Pick<Screen, 'id' | 'alt'>;
+  imageId?: string;
   theme?: ShotTheme;
   eager?: boolean;
   poster?: boolean;
@@ -71,7 +73,7 @@ export function Shot({
         {darkAvif && <source type="image/avif" media={media} srcSet={darkAvif.srcSet} sizes={sizes} />}
         {lightAvif && <source type="image/avif" media={lightMedia} srcSet={lightAvif.srcSet} sizes={sizes} />}
         <source media={media} srcSet={dark.srcSet} sizes={sizes} />
-        <img {...img} srcSet={srcSet} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'auto'} />
+        <img {...img} id={imageId} srcSet={srcSet} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'auto'} />
       </picture>
     </>
   );
